@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Supplier Management" subtitle="Manage supplier information and relationships" separator>
+    <x-mary-header class="responsive-mary-header" title="Supplier Management" subtitle="Manage supplier information and relationships" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search suppliers..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -13,7 +13,7 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-5">
+    <x-responsive-filters id="supplier-management-filters" :active="(int) ($countryFilter != '') + (int) ($statusFilter != '') + (int) ($ratingFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-5 responsive-tablet-grid">
         <x-mary-select placeholder="All Countries" :options="$countries->map(fn($c) => ['value' => $c, 'label' => $c])" wire:model.live="countryFilter"
             option-value="value" option-label="label" />
 
@@ -36,7 +36,7 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Suppliers Grid --}}
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -193,7 +193,7 @@
                     icon="o-magnifying-glass" placeholder="Search by PO number" />
 
                 {{-- Orders Summary --}}
-                <div class="grid grid-cols-4 gap-4 p-4 rounded-lg bg-base-200">
+                <div class="grid grid-cols-4 gap-4 p-4 rounded-lg bg-base-200 responsive-phone-grid">
                     <div class="text-center">
                         <div class="text-2xl font-bold text-info">{{ count($supplierOrders) }}</div>
                         <div class="text-sm text-gray-600">Total Orders</div>
@@ -288,12 +288,12 @@
                 {{-- Add Product Form --}}
                 <div class="p-4 border rounded-lg bg-base-100">
                     <h4 class="mb-4 font-semibold">Add Product to Supplier</h4>
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                    <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                         <x-mary-select label="Product" :options="$products" wire:model="selectedProduct"
                             option-value="id" option-label="name" placeholder="Select a product" />
                         <x-mary-input label="Supplier SKU" wire:model="supplier_sku" placeholder="Supplier's SKU" />
                     </div>
-                    <div class="grid grid-cols-1 gap-4 mt-4 md:grid-cols-4">
+                    <div class="grid grid-cols-1 gap-4 mt-4 md:grid-cols-4 responsive-tablet-grid">
                         <x-mary-input label="Supplier Price" wire:model="supplier_price" type="number"
                             step="0.01" min="0" placeholder="0.00" />
                         <x-mary-input label="Min Order Qty" wire:model="minimum_order_quantity" type="number"

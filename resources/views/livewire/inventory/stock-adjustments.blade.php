@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Stock Adjustments" subtitle="Manage inventory adjustments and corrections" separator>
+    <x-mary-header class="responsive-mary-header" title="Stock Adjustments" subtitle="Manage inventory adjustments and corrections" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search adjustments..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -16,7 +16,7 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+    <x-responsive-filters id="stock-adjustments-filters" :active="(int) ($warehouseFilter != '') + (int) ($typeFilter != '') + (int) ($dateFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
         <x-mary-select placeholder="All Warehouses" :options="$filterOptions['warehouses']" wire:model.live="warehouseFilter"
             option-value="value" option-label="label" />
         <x-mary-select placeholder="All Types" :options="$filterOptions['types']" wire:model.live="typeFilter" option-value="value"
@@ -26,12 +26,12 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Adjustments Table --}}
     <x-mary-card>
         <div class="overflow-x-auto">
-            <table class="table table-zebra">
+            <table data-mobile-cards class="table table-zebra">
                 <thead>
                     <tr>
                         <th>Date/Time</th>
@@ -117,7 +117,7 @@
         subtitle="Adjust inventory quantity for a product">
 
         <div class="space-y-4">
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                 <x-mary-select label="Product" :options="$products" wire:model="selectedProduct"
                     placeholder="Select product" />
 
@@ -125,7 +125,7 @@
                     placeholder="Select warehouse" />
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                 <x-mary-select label="Adjustment Type" :options="[['id' => 'in', 'name' => 'Stock In (+)'], ['id' => 'out', 'name' => 'Stock Out (-)']]" wire:model="adjustmentType" />
 
                 <x-mary-input label="Quantity" wire:model="quantity" type="number" min="1"
@@ -160,7 +160,7 @@
                 <div class="space-y-3 overflow-y-auto max-h-96">
                     @foreach ($bulkAdjustments as $index => $adjustment)
                         <div class="p-4 border rounded-lg bg-base-200">
-                            <div class="grid items-end grid-cols-6 gap-3">
+                            <div class="grid items-end grid-cols-6 gap-3 responsive-phone-grid">
                                 <x-mary-select label="Product" :options="$products"
                                     wire:model="bulkAdjustments.{{ $index }}.product_id" placeholder="Select" />
 

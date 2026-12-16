@@ -38,16 +38,6 @@ class ActivityLog extends Model
 
     public static function log($action, $model = null, $description = null, $oldValues = null, $newValues = null)
     {
-        return static::create([
-            'user_id' => auth()->id(),
-            'action' => $action,
-            'model_type' => $model ? get_class($model) : null,
-            'model_id' => $model?->id,
-            'description' => $description ?? "User {$action} " . class_basename($model),
-            'old_values' => $oldValues,
-            'new_values' => $newValues,
-            'ip_address' => request()->ip(),
-            'user_agent' => request()->userAgent(),
-        ]);
+        return app(\App\Services\Audit::class)->record($action, $model, $description, $oldValues, $newValues);
     }
 }

@@ -80,136 +80,32 @@
     </div>
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">System Settings</h3>
-    <p class="mb-4 text-base-content/80">
-        Navigate to <strong>Administration > System Settings</strong> to configure global system preferences.
-    </p>
-
-    <div class="mb-6 shadow-sm card bg-base-100">
-        <div class="p-6 card-body">
-            <h4 class="mb-4 text-lg card-title">Configuration Categories</h4>
-
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <div class="card bg-primary text-primary-content">
-                    <div class="p-4 text-center card-body">
-                        <x-mary-icon name="o-building-storefront" class="w-8 h-8 mx-auto mb-2" />
-                        <h5 class="font-semibold">Business Info</h5>
-                        <p class="text-sm opacity-90">Company details, address, contact</p>
-                    </div>
-                </div>
-                <div class="card bg-secondary text-secondary-content">
-                    <div class="p-4 text-center card-body">
-                        <x-mary-icon name="o-currency-dollar" class="w-8 h-8 mx-auto mb-2" />
-                        <h5 class="font-semibold">Currency & Tax</h5>
-                        <p class="text-sm opacity-90">Tax rates, currency format</p>
-                    </div>
-                </div>
-                <div class="card bg-accent text-accent-content">
-                    <div class="p-4 text-center card-body">
-                        <x-mary-icon name="o-printer" class="w-8 h-8 mx-auto mb-2" />
-                        <h5 class="font-semibold">Receipt Settings</h5>
-                        <p class="text-sm opacity-90">Receipt format, footer text</p>
-                    </div>
-                </div>
-                <div class="card bg-info text-info-content">
-                    <div class="p-4 text-center card-body">
-                        <x-mary-icon name="o-bell" class="w-8 h-8 mx-auto mb-2" />
-                        <h5 class="font-semibold">Notifications</h5>
-                        <p class="text-sm opacity-90">Email alerts, SMS settings</p>
-                    </div>
-                </div>
-                <div class="card bg-warning text-warning-content">
-                    <div class="p-4 text-center card-body">
-                        <x-mary-icon name="o-shield-check" class="w-8 h-8 mx-auto mb-2" />
-                        <h5 class="font-semibold">Security</h5>
-                        <p class="text-sm opacity-90">Password policies, session timeout</p>
-                    </div>
-                </div>
-                <div class="card bg-success text-success-content">
-                    <div class="p-4 text-center card-body">
-                        <x-mary-icon name="o-cog-6-tooth" class="w-8 h-8 mx-auto mb-2" />
-                        <h5 class="font-semibold">System Defaults</h5>
-                        <p class="text-sm opacity-90">Default values, preferences</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <p class="mb-4">Administrators can edit business contact details, receipt heading/footer and the default POS tax percentage.
+        Changes apply to new sales; held sales keep their saved tax rate and completed totals remain unchanged.
+        Currency is PHP and timestamps use Asia/Manila.</p>
+    <p class="mb-6">Data Retention controls how many calendar months of activity logs are kept (default: 2), and how many
+        successful backup files are retained (default: 14). Shortening retention requires confirmation. Logs are cleaned daily;
+        old backup files are cleaned only after a new backup succeeds.</p>
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">Activity Logs & Audit Trail</h3>
-    <p class="mb-4 text-base-content/80">
-        Navigate to <strong>Administration > Activity Logs</strong> to monitor user actions and system events.
-    </p>
-
-    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-2">
-        <div class="shadow-sm card bg-base-100">
-            <div class="p-4 card-body">
-                <h4 class="text-lg card-title">Tracked Activities</h4>
-                <ul class="space-y-1 text-sm text-base-content/80">
-                    <li>User login/logout events</li>
-                    <li>Product creation/modification</li>
-                    <li>Sales transactions</li>
-                    <li>Stock adjustments</li>
-                    <li>Price changes</li>
-                    <li>User management actions</li>
-                    <li>System configuration changes</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="shadow-sm card bg-base-100">
-            <div class="p-4 card-body">
-                <h4 class="text-lg card-title">Log Information</h4>
-                <ul class="space-y-1 text-sm text-base-content/80">
-                    <li>User who performed action</li>
-                    <li>Date and time stamp</li>
-                    <li>Action description</li>
-                    <li>Before/after values</li>
-                    <li>IP address</li>
-                    <li>Browser/device info</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+    <p class="mb-4">Open Administration &gt; Activity Logs to search user actions and system events. Filter by actor,
+        action, module and date range; choose View for before/after values, IP address and browser information.
+        Export filtered results as CSV. Logs are read-only and begin at feature deployment.</p>
+    <p class="mb-6">Audited events include authentication, catalog/customer/supplier/user changes, sales and returns,
+        shifts, purchasing and receiving, inventory movements, imports, settings and backup operations.
+        Passwords, authentication tokens and other credential values are excluded.</p>
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">Database Backup & Maintenance</h3>
-    <p class="mb-4 text-base-content/80">
-        Navigate to <strong>Administration > Database Backup</strong> to manage data backups and system maintenance.
-    </p>
-
-    <div class="mb-6 shadow-sm card bg-base-100">
-        <div class="p-6 card-body">
-            <h4 class="mb-4 text-lg card-title">Backup Operations</h4>
-
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div class="p-4 text-center border rounded border-base-300">
-                    <x-mary-icon name="o-server" class="w-8 h-8 mx-auto mb-2 text-primary" />
-                    <h5 class="font-semibold">Manual Backup</h5>
-                    <p class="text-sm text-base-content/80">Create immediate backup</p>
-                    <button class="mt-2 btn btn-primary btn-sm">Create Backup</button>
-                </div>
-                <div class="p-4 text-center border rounded border-base-300">
-                    <x-mary-icon name="o-clock" class="w-8 h-8 mx-auto mb-2 text-secondary" />
-                    <h5 class="font-semibold">Scheduled Backup</h5>
-                    <p class="text-sm text-base-content/80">Automatic daily backups</p>
-                    <button class="mt-2 btn btn-secondary btn-sm">Configure Schedule</button>
-                </div>
-                <div class="p-4 text-center border rounded border-base-300">
-                    <x-mary-icon name="o-arrow-down-tray" class="w-8 h-8 mx-auto mb-2 text-accent" />
-                    <h5 class="font-semibold">Download Backup</h5>
-                    <p class="text-sm text-base-content/80">Export backup files</p>
-                    <button class="mt-2 btn btn-accent btn-sm">Download</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="mb-6 alert alert-warning">
-        <x-mary-icon name="o-exclamation-triangle" class="w-6 h-6" />
-        <div>
-            <strong>Backup Best Practices:</strong> Schedule daily backups, store copies off-site, test restore
-            procedures regularly, and keep at least 30 days of backup history.
-        </div>
-    </div>
+    <p class="mb-4">Choose Create backup to request a manual database backup. Hosting maintenance normally starts it
+        within one minute. Wait for Completed before downloading. Pending, Running, Failed, Interrupted and Missing states
+        indicate that the backup is not ready to download. Check the readiness and cron messages when a request is delayed.</p>
+    <p class="mb-4">Backups are stored privately on the hosting account. Download important copies separately.
+        Deleting a backup permanently removes its server artifact and requires confirmation. Failed attempts do not
+        remove existing good backups. Backup creation is manual; daily automatic backups are not enabled.</p>
+    <p class="mb-6">Database restoration is an administrator CLI operation with exact database-name confirmation,
+        maintenance mode and a successful pre-restore backup. Ask your hosting administrator to follow the documented
+        recovery procedure. Product images, application files, the environment configuration and the application key
+        need separate backups.</p>
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">Data Recompute & Maintenance</h3>
     <p class="mb-4 text-base-content/80">
@@ -533,7 +429,7 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <div class="card bg-error text-error-content">
             <div class="p-4 text-center card-body">
                 <x-mary-icon name="o-shield-exclamation" class="w-8 h-8 mx-auto mb-2" />

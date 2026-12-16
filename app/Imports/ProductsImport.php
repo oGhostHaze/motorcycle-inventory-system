@@ -48,6 +48,8 @@ class ProductsImport implements ToCollection, WithHeadingRow, WithValidation
                 ];
             }
         }
+        app(\App\Services\Audit::class)->record('products.imported', null, 'Processed a product import', null,
+            ['count' => $rows->count(), 'rows' => array_intersect_key($this->results, array_flip(['created', 'updated', 'errors']))]);
     }
 
     protected function prepareProductData($row)

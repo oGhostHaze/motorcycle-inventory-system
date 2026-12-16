@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Stock Levels" subtitle="Monitor inventory levels across all warehouses" separator>
+    <x-mary-header class="responsive-mary-header" title="Stock Levels" subtitle="Monitor inventory levels across all warehouses" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search products..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -17,7 +17,7 @@
     </x-mary-header>
 
     {{-- Summary Stats --}}
-    <div class="grid grid-cols-2 gap-4 mb-6 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-4 mb-6 md:grid-cols-4 responsive-phone-grid responsive-tablet-grid">
         <x-mary-stat title="Total Items" description="Items in stock" value="{{ number_format($totalItems) }}"
             icon="o-cube" color="text-info" />
 
@@ -32,7 +32,7 @@
     </div>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-5">
+    <x-responsive-filters id="stock-levels-filters" :active="(int) ($warehouseFilter != '') + (int) ($categoryFilter != '') + (int) ($stockFilter != '') + (int) ($statusFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-5 responsive-tablet-grid">
         <x-mary-select placeholder="All Warehouses" :options="$filterOptions['warehouses']" wire:model.live="warehouseFilter"
             option-value="value" option-label="label" />
         <x-mary-select placeholder="All Categories" :options="$filterOptions['categories']" wire:model.live="categoryFilter"
@@ -44,7 +44,7 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Content based on view mode --}}
     @if ($viewMode === 'grid')
@@ -124,7 +124,7 @@
         {{-- Table View --}}
         <x-mary-card>
             <div class="min-h-screen overflow-x-auto">
-                <table class="table h-full table-zebra">
+                <table data-mobile-cards class="table h-full table-zebra">
                     <thead>
                         <tr>
                             <th>Product</th>
@@ -200,7 +200,7 @@
             <div class="space-y-4">
                 {{-- Current Stock Info --}}
                 <div class="p-4 rounded-lg bg-base-200">
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-2 gap-4 text-sm responsive-phone-grid">
                         <div>
                             <span class="text-gray-600">Current Stock:</span>
                             <span
@@ -222,7 +222,7 @@
                 </div>
 
                 {{-- Adjustment Form --}}
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                     <x-mary-select label="Adjustment Type" :options="[
                         ['value' => 'in', 'label' => 'Stock In (+)'],
                         ['value' => 'out', 'label' => 'Stock Out (-)'],
@@ -302,7 +302,7 @@
                 <div>
                     <h4 class="mb-3 text-lg font-semibold">Current Stock ({{ $selectedInventory->warehouse->name }})
                     </h4>
-                    <div class="grid grid-cols-2 gap-4 p-4 rounded-lg md:grid-cols-4 bg-base-200">
+                    <div class="grid grid-cols-2 gap-4 p-4 rounded-lg md:grid-cols-4 bg-base-200 responsive-phone-grid responsive-tablet-grid">
                         <div class="text-center">
                             <div class="text-2xl font-bold text-info">
                                 {{ number_format($selectedInventory->quantity_on_hand) }}</div>
@@ -436,7 +436,7 @@
                 {{-- Status & Tracking --}}
                 <div>
                     <h4 class="mb-3 text-lg font-semibold">Status & Settings</h4>
-                    <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                    <div class="grid grid-cols-2 gap-4 md:grid-cols-4 responsive-phone-grid responsive-tablet-grid">
                         <div>
                             <strong>Status:</strong>
                             <x-mary-badge value="{{ ucfirst($selectedProduct->status) }}"

@@ -1,11 +1,12 @@
 <div>
     {{-- Header Section - Update existing header with import/export buttons --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-6 responsive-page-header">
         <div>
             <h1 class="text-2xl font-bold text-base-900">Product Management</h1>
             <p class="text-base-600">Manage your inventory products, pricing, and stock levels</p>
         </div>
         <div class="flex gap-2">
+            <x-mobile-secondary-actions id="product-secondary-actions">
             {{-- Export Button --}}
             <x-mary-dropdown>
                 <x-slot:trigger>
@@ -22,6 +23,8 @@
                 Import
             </x-mary-button>
 
+            </x-mobile-secondary-actions>
+
             {{-- Add Product Button --}}
             <x-mary-button icon="o-plus" wire:click="openModal" class="btn-primary">
                 Add Product
@@ -30,9 +33,11 @@
     </div>
 
     {{-- Filters Section --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 lg:grid-cols-6">
-        <x-mary-input label="Search" wire:model.live.debounce.300ms="search" placeholder="Search products..."
+    <x-responsive-filters id="product-management-filters" :active="(int) ($categoryFilter != '') + (int) ($statusFilter != '') + (int) ($stockFilter != '') + (int) ($duplicateFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-2 lg:grid-cols-6">
+        <x-slot:search>
+            <x-mary-input label="Search" wire:model.live.debounce.300ms="search" placeholder="Search products..."
             icon="o-magnifying-glass" />
+        </x-slot:search>
 
         <x-mary-select label="Category" :options="$filterOptions['categories']" wire:model.live="categoryFilter" placeholder="All Categories"
             option-value="value" option-label="label" />
@@ -48,17 +53,17 @@
         <div class="flex items-end">
             <x-mary-button label="Clear" wire:click="clearFilters" class="w-full btn-outline" />
         </div>
-    </div>
+    </x-responsive-filters>
 
     {{-- Products Table --}}
     <div class="overflow-x-auto">
-        <table class="table">
+        <table data-mobile-cards class="table">
             <thead>
                 <tr>
                     <th>Product</th>
                     <th>Category</th>
                     <th>Stock</th>
-                    <th>Price</th>
+                    <th class="ui-number">Price</th>
                     <th>Status</th>
                     <th>Actions</th>
                 </tr>
@@ -66,7 +71,7 @@
             <tbody>
                 @forelse($products as $product)
                     <tr>
-                        <td>
+                        <td class="ui-product-name">
                             <div>
                                 <div class="font-semibold">{{ $product->name }}</div>
                                 <div class="text-sm text-gray-500">{{ $product->sku }}</div>
@@ -84,7 +89,7 @@
                             <x-mary-badge value="{{ $product->total_stock ?? 0 }}"
                                 class="badge-{{ ($product->total_stock ?? 0) > 0 ? 'success' : 'error' }}" />
                         </td>
-                        <td>₱{{ number_format($product->selling_price, 2) }}</td>
+                        <td class="ui-number">₱{{ number_format($product->selling_price, 2) }}</td>
                         <td>
                             <x-mary-badge value="{{ ucfirst($product->status) }}"
                                 class="badge-{{ $product->status === 'active' ? 'success' : 'warning' }}" />
@@ -124,7 +129,7 @@
                 <x-mary-input label="Product Name" wire:model="name" placeholder="Enter product name"
                     hint="Include compatible models separated with a slash `/` e.g NMAX/PCX/M3" />
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3 responsive-phone-grid">
                     <div>
                         <x-mary-input label="SKU" wire:model="sku" placeholder="Product SKU">
                             <x-slot:append>
@@ -216,21 +221,21 @@
             <div class="space-y-4">
                 <h4 class="text-lg font-semibold">Pricing & Details</h4>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3 responsive-phone-grid">
                     <x-mary-input label="Cost Price" wire:model="cost_price" type="number" step="0.01"
                         placeholder="0.00" />
                     <x-mary-input label="Selling Price (Default)" wire:model="selling_price" type="number"
                         step="0.01" placeholder="0.00" />
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3 responsive-phone-grid">
                     <x-mary-input label="Wholesale Price" wire:model="wholesale_price" type="number" step="0.01"
                         placeholder="0.00" />
                     <x-mary-input label="Alternative Price 1" wire:model="alt_price1" type="number" step="0.01"
                         placeholder="0.00" />
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-2 gap-3 responsive-phone-grid">
                     <x-mary-input label="Alternative Price 2" wire:model="alt_price2" type="number" step="0.01"
                         placeholder="0.00" />
                     <x-mary-input label="Alternative Price 3" wire:model="alt_price3" type="number" step="0.01"
@@ -253,7 +258,7 @@
         <div class="mt-6">
             <h4 class="mb-4 text-lg font-semibold">Stock Management</h4>
 
-            <div class="grid grid-cols-4 gap-3 mb-4">
+            <div class="grid grid-cols-4 gap-3 mb-4 responsive-phone-grid">
                 <x-mary-input label="Min Stock Level" wire:model="min_stock_level" type="number" placeholder="0" />
                 <x-mary-input label="Max Stock Level" wire:model="max_stock_level" type="number" placeholder="0" />
                 <x-mary-input label="Reorder Point" wire:model="reorder_point" type="number" placeholder="0" />
@@ -273,7 +278,7 @@
                 </div>
                 <div class="space-y-3">
                     @foreach ($warehouseStock as $warehouseId => $stock)
-                        <div class="grid items-end grid-cols-3 gap-3">
+                        <div class="grid items-end grid-cols-3 gap-3 responsive-phone-grid">
                             <div>
                                 <label class="text-sm font-medium">{{ $stock['warehouse_name'] }}</label>
                             </div>
@@ -298,7 +303,7 @@
         </div>
 
         {{-- Additional Fields --}}
-        <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="grid grid-cols-2 gap-6 mt-6 responsive-phone-grid">
             <div>
                 <x-mary-select label="Status" :options="[
                     ['id' => 'active', 'name' => 'Active'],
@@ -422,7 +427,7 @@
                 {{-- Status & Tracking --}}
                 <div>
                     <h4 class="mb-3 text-lg font-semibold">Status & Settings</h4>
-                    <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+                    <div class="grid grid-cols-2 gap-4 md:grid-cols-4 responsive-phone-grid responsive-tablet-grid">
                         <div>
                             <strong>Status:</strong>
                             <x-mary-badge value="{{ ucfirst($selectedProduct->status) }}"
@@ -553,7 +558,7 @@
             {{-- Required Columns Info --}}
             <div class="p-4 rounded-lg bg-base-200">
                 <h5 class="mb-2 font-semibold">Required Columns</h5>
-                <div class="grid grid-cols-2 gap-2 text-sm">
+                <div class="grid grid-cols-2 gap-2 text-sm responsive-phone-grid">
                     <div><span class="font-medium">Name:</span> Product name (required)</div>
                     <div><span class="font-medium">SKU:</span> Unique product code</div>
                     <div><span class="font-medium">Selling Price:</span> Retail price (required)</div>

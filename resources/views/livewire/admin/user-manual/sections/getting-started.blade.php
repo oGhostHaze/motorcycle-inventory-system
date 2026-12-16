@@ -159,7 +159,7 @@
     </div>
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">Basic Workflow</h3>
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <div class="card bg-primary text-primary-content">
             <div class="p-4 text-center card-body">
                 <x-mary-icon name="o-plus" class="w-8 h-8 mx-auto mb-2" />

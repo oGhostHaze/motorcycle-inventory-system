@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class StockTransfer extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'transfer_number',

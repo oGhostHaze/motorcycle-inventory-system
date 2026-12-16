@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class SaleReturn extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'return_number',

@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Recompute Return Totals" subtitle="Fix incorrect return calculations and shift totals"
+    <x-mary-header class="responsive-mary-header" title="Recompute Return Totals" subtitle="Fix incorrect return calculations and shift totals"
         separator />
 
     {{-- Warning Card --}}

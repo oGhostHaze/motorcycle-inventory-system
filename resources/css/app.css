@@ -1,3 +1,6 @@
+@import './responsive.css';
+@import './interface.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

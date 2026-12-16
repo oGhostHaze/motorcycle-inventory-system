@@ -178,7 +178,7 @@
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">System Performance Issues</h3>
 
-    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <div class="shadow-sm card bg-base-100">
             <div class="p-4 card-body">
                 <h4 class="text-lg card-title">
@@ -343,7 +343,7 @@
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Connection Problems</h4>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                 <div class="p-4 text-center border rounded border-base-300">
                     <x-mary-icon name="o-wifi" class="w-8 h-8 mx-auto mb-2 text-error" />
                     <h5 class="font-semibold">No Internet</h5>
@@ -587,7 +587,7 @@
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">Getting Additional Help</h3>
 
-    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <div class="card bg-primary text-primary-content">
             <div class="p-4 text-center card-body">
                 <x-mary-icon name="o-book-open" class="w-8 h-8 mx-auto mb-2" />
@@ -918,7 +918,7 @@
                 <div class="collapse-content">
                     <div class="space-y-2 text-sm">
                         <p>Use Network tab in developer tools to check for failed requests.</p>
-                        <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="grid grid-cols-2 gap-2 text-xs responsive-phone-grid">
                             <div class="p-2 rounded bg-success/10">
                                 <strong>Good:</strong> Status 200-299
                             </div>

@@ -1,5 +1,5 @@
 <div>
-    <x-mary-header title="Inventory Locations" separator>
+    <x-mary-header class="responsive-mary-header" title="Inventory Locations" separator>
         <x-slot:actions>
             <x-mary-button label="Migrate Legacy" wire:click="migrateLocations" class="btn-warning" />
             <x-mary-button label="Bulk Create" wire:click="$set('showBulkModal', true)" class="btn-outline" />
@@ -8,18 +8,21 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
-        <x-mary-input label="Search" wire:model.live="search" placeholder="Code, name, or description..." />
+    <x-responsive-filters id="inventory-location-management-filters" :active="(int) ($zoneFilter != '') + (int) ($statusFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
+        <x-slot:search>
+            <x-mary-input label="Search" wire:model.live="search" placeholder="Code, name, or description..." />
+        </x-slot:search>
+
         <x-mary-select label="Zone" wire:model.live="zoneFilter" :options="$zones->map(fn($z) => ['value' => $z, 'label' => $z])" placeholder="All Zones" />
         <x-mary-select label="Status" wire:model.live="statusFilter" :options="[
             ['value' => '', 'label' => 'All Status'],
             ['value' => '1', 'label' => 'Active'],
             ['value' => '0', 'label' => 'Inactive'],
         ]" />
-    </div>
+    </x-responsive-filters>
 
     {{-- Locations Table --}}
-    <x-mary-table :headers="[
+    <x-mary-table data-mobile-cards :headers="[
         ['key' => 'code', 'label' => 'Code'],
         ['key' => 'name', 'label' => 'Name'],
         ['key' => 'zone', 'label' => 'Zone'],
@@ -78,7 +81,7 @@
         <div class="space-y-4">
             <x-mary-input label="Zone" wire:model="bulkZone" placeholder="e.g., A, STORAGE" />
             <x-mary-input label="Prefix" wire:model="bulkPrefix" placeholder="e.g., SHELF, BIN" />
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                 <x-mary-input label="Start Number" wire:model="bulkStart" type="number" />
                 <x-mary-input label="End Number" wire:model="bulkEnd" type="number" />
             </div>

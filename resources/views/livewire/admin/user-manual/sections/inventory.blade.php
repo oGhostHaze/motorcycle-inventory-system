@@ -150,7 +150,7 @@
     <div class="mb-6 shadow-sm card bg-base-100">
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Adjustment Types</h4>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                 <div class="p-4 text-center border rounded border-base-300">
                     <x-mary-icon name="o-plus" class="w-8 h-8 mx-auto mb-2 text-success" />
                     <h5 class="font-semibold">Stock In</h5>

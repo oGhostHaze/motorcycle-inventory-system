@@ -1,14 +1,15 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Sales History" subtitle="View and manage sales transactions" separator>
+    <x-mary-header class="responsive-mary-header" title="Sales History" subtitle="View and manage sales transactions" separator>
         <x-slot:actions>
             <x-mary-button icon="o-arrow-path" wire:click="$refresh" class="btn-ghost" tooltip="Refresh" />
-            <x-mary-button icon="o-funnel" class="btn-ghost" tooltip="Show Filters" />
+            <x-mary-button icon="o-funnel" class="btn-ghost" tooltip="Show Filters"
+                @click="$dispatch('show-sales-filters')" />
         </x-slot:actions>
     </x-mary-header>
 
     {{-- Summary Stats --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <x-mary-stat title="Total Sales" value="{{ number_format($totalSales) }}" icon="o-shopping-cart"
             color="text-primary" />
         <x-mary-stat title="Total Amount" value="₱{{ number_format($totalAmount, 2) }}" icon="o-currency-dollar"
@@ -19,9 +20,11 @@
 
     {{-- Filters --}}
     <x-mary-card class="mb-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-responsive-filters id="sales-history-filters" @show-sales-filters.window="expanded = true" :active="(int) ($customerFilter != '') + (int) ($statusFilter != '') + (int) ($paymentMethodFilter != '') + (int) ($warehouseFilter != '') + (int) ($dateFilter != '')" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-slot:search>
             <x-mary-input label="Search" wire:model.live.debounce.300ms="search" icon="o-magnifying-glass"
                 placeholder="Search invoice, customer..." />
+        </x-slot:search>
 
             <x-mary-select label="Customer" wire:model.live="customerFilter" :options="[
                 ['id' => '', 'name' => 'All Customers'],
@@ -31,9 +34,8 @@
             <x-mary-select label="Status" wire:model.live="statusFilter" :options="$filterOptions['statuses']" />
 
             <x-mary-select label="Payment Method" wire:model.live="paymentMethodFilter" :options="$filterOptions['paymentMethods']" />
-        </div>
-
-        <div class="grid grid-cols-1 gap-4 mt-4 md:grid-cols-3">
+        <x-slot:additional>
+<div class="grid grid-cols-1 gap-4 col-span-full md:grid-cols-3 responsive-tablet-grid">
             <x-mary-select label="Warehouse" wire:model.live="warehouseFilter" :options="[
                 ['id' => '', 'name' => 'All Warehouses'],
                 ...$warehouses->map(fn($w) => ['id' => $w->id, 'name' => $w->name])->toArray(),
@@ -49,12 +51,14 @@
                 <x-mary-button label="Clear" wire:click="clearFilters" class="btn-ghost" />
             </div>
         </div>
+        </x-slot:additional>
+        </x-responsive-filters>
     </x-mary-card>
 
     {{-- Sales Table --}}
     <x-mary-card>
         <div class="overflow-x-auto">
-            <table class="table table-sm">
+            <table data-mobile-cards class="table table-sm">
                 <thead>
                     <tr>
                         <th>Invoice #</th>
@@ -143,7 +147,7 @@
         @if ($selectedSale)
             <div class="space-y-6">
                 {{-- Sale Information --}}
-                <div class="grid grid-cols-2 gap-6">
+                <div class="grid grid-cols-2 gap-6 responsive-phone-grid">
                     <div class="space-y-3">
                         <h4 class="font-semibold">Sale Information</h4>
                         <div class="space-y-2 text-sm">

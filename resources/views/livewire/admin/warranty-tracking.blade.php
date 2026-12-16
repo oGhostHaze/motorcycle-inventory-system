@@ -1,12 +1,12 @@
 <div>
-    <x-mary-header title="Warranty Tracking" separator>
+    <x-mary-header class="responsive-mary-header" title="Warranty Tracking" separator>
         <x-slot:actions>
             <x-mary-button label="Refresh" wire:click="$refresh" icon="o-arrow-path" />
         </x-slot:actions>
     </x-mary-header>
 
     {{-- Stats Cards --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
         <x-mary-stat title="Active Warranties" value="{{ number_format($stats['active_warranties']) }}"
             icon="o-shield-check" class="bg-success text-success-content" />
         <x-mary-stat title="Expiring Soon" value="{{ number_format($stats['expiring_soon']) }}"
@@ -18,18 +18,21 @@
     </div>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
-        <x-mary-input label="Search" wire:model.live="search" placeholder="Serial, product, or customer..." />
+    <x-responsive-filters id="warranty-tracking-filters" :active="(int) ($statusFilter != 'all')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
+        <x-slot:search>
+            <x-mary-input label="Search" wire:model.live="search" placeholder="Serial, product, or customer..." />
+        </x-slot:search>
+
         <x-mary-select label="Status" wire:model.live="statusFilter" :options="[
             ['id' => 'all', 'name' => 'All Warranties'],
             ['id' => 'active', 'name' => 'Active'],
             ['id' => 'expiring', 'name' => 'Expiring Soon'],
             ['id' => 'expired', 'name' => 'Expired'],
         ]" />
-    </div>
+    </x-responsive-filters>
 
     {{-- Warranties Table --}}
-    <x-mary-table :headers="[
+    <x-mary-table data-mobile-cards :headers="[
         ['key' => 'serial_number', 'label' => 'Serial Number'],
         ['key' => 'product.name', 'label' => 'Product'],
         ['key' => 'customer.name', 'label' => 'Customer'],

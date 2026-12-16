@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Shift Management" subtitle="Manage sales shifts and cash accountability" separator>
+    <x-mary-header class="responsive-mary-header" title="Shift Management" subtitle="Manage sales shifts and cash accountability" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search shifts..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -24,7 +24,7 @@
         <div class="mb-6">
             <x-mary-card class="bg-gradient-to-r from-primary/10 to-success/10 border-primary/20">
                 {{-- UPDATED: Add returns to the existing grid --}}
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-5">
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-5 responsive-tablet-grid">
                     <div class="text-center">
                         <div class="text-2xl font-bold text-primary">{{ $currentShift->shift_number }}</div>
                         <div class="text-sm text-gray-600">Current Shift</div>
@@ -60,7 +60,7 @@
     @endif
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+    <x-responsive-filters id="shift-management-filters" :active="(int) ($warehouseFilter != '') + (int) ($statusFilter != '') + (int) ($dateFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
         <x-mary-select placeholder="All Warehouses" :options="$filterOptions['warehouses']" wire:model.live="warehouseFilter"
             option-value="value" option-label="label" />
         <x-mary-select placeholder="All Status" :options="$filterOptions['statuses']" wire:model.live="statusFilter" option-value="value"
@@ -70,12 +70,12 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Shifts Table --}}
     <x-mary-card>
         <div class="min-h-screen overflow-x-auto">
-            <table class="table h-full table-zebra">
+            <table data-mobile-cards class="table h-full table-zebra">
                 <thead>
                     <tr>
                         <th>Shift #</th>
@@ -252,7 +252,7 @@
                 {{-- Shift Summary --}}
                 <div class="p-4 rounded-lg bg-base-200">
                     <h4 class="mb-3 font-semibold">Shift Summary</h4>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-2 gap-4 text-sm responsive-phone-grid">
                         <div>
                             <span class="text-gray-600">Opening Cash:</span>
                             <span
@@ -396,7 +396,7 @@
                 <div>
                     <h4 class="mb-3 font-semibold">Sales Breakdown</h4>
                     {{-- UPDATED: Change from 4 columns to 5 --}}
-                    <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
+                    <div class="grid grid-cols-2 gap-4 md:grid-cols-5 responsive-phone-grid responsive-tablet-grid">
                         <div class="p-4 text-center rounded-lg bg-primary/10">
                             <div class="text-2xl font-bold text-primary">
                                 ₱{{ number_format($selectedShift->total_sales, 2) }}</div>
@@ -430,7 +430,7 @@
                     <div>
                         <h4 class="mb-3 font-semibold">Return Summary</h4>
                         <div class="p-4 rounded-lg bg-error/10">
-                            <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="grid grid-cols-2 gap-4 text-sm responsive-phone-grid">
                                 <div>
                                     <strong>Total Returns:</strong> {{ $selectedShift->total_returns_count ?? 0 }}
                                 </div>

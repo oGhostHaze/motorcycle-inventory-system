@@ -102,7 +102,7 @@
                     3. Payment Methods
                 </div>
                 <div class="collapse-content">
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-2 gap-4 text-sm responsive-phone-grid">
                         <div>
                             <p><strong>Cash Payment</strong></p>
                             <ul class="mt-1 list-disc list-inside">
@@ -375,7 +375,7 @@
     <div class="mb-6 shadow-sm card bg-base-100">
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Return Process</h4>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                 <div class="p-4 text-center border rounded border-base-300">
                     <x-mary-icon name="o-magnifying-glass" class="w-8 h-8 mx-auto mb-2 text-primary" />
                     <h5 class="font-semibold">1. Find Sale</h5>

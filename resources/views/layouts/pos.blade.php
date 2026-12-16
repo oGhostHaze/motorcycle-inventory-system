@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ?? 'Point of Sale' }} - {{ config('app.name', 'Motorcycle Inventory') }}</title>
@@ -19,9 +19,9 @@
     @livewireStyles
 </head>
 
-<body class="font-sans antialiased bg-base-50">
+<body class="font-sans antialiased bg-base-50 responsive-app">
     <!-- Minimal Top Bar -->
-    <div class="border-b shadow-sm bg-base border-base-200">
+    <div class="border-b shadow-sm bg-base border-base-200 pos-topbar">
         <div class="px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
                 <!-- Left side - Logo/Title -->
@@ -191,6 +191,7 @@
             }
         }
     </style>
+    <x-mobile-bottom-nav />
 </body>
 
 </html>

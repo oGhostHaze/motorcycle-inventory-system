@@ -57,6 +57,9 @@ class RecomputeReturnTotals extends Command
             $this->warn('Run without --dry-run to apply these changes');
         }
 
+        if (!$dryRun) {
+            app(\App\Services\Audit::class)->record('maintenance.recomputed', null, 'Recomputed return totals', null, ['count' => $totalFixed]);
+        }
         return 0;
     }
 

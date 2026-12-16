@@ -1,6 +1,6 @@
 <div class="space-y-6">
     {{-- Header --}}
-    <div class="flex items-center justify-between">
+    <div class="flex items-center justify-between responsive-page-header">
         <div>
             <h1 class="text-2xl font-bold text-base-content">Service Management</h1>
             <p class="text-base-content/70">Manage labor services, diagnostics, and consultation services</p>
@@ -12,16 +12,18 @@
 
     {{-- Filters --}}
     <div class="p-4 border rounded-lg bg-base-100 border-base-300">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <x-responsive-filters id="service-management-filters" :active="(int) ($statusFilter != '')" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <x-slot:search>
             <x-mary-input wire:model.live.debounce.300ms="search" placeholder="Search services..."
                 icon="o-magnifying-glass" />
+        </x-slot:search>
 
             <x-mary-select wire:model.live="statusFilter" placeholder="All Status" :options="[
                 ['id' => '', 'name' => 'All Status'],
                 ['id' => 'active', 'name' => 'Active'],
                 ['id' => 'inactive', 'name' => 'Inactive'],
             ]" />
-        </div>
+        </x-responsive-filters>
 
         <div class="mt-4">
             <x-mary-button wire:click="clearFilters" icon="o-x-mark" class="btn-sm btn-ghost">
@@ -32,7 +34,7 @@
 
     {{-- Services Table --}}
     <div class="overflow-x-auto border rounded-lg bg-base-100 border-base-300">
-        <table class="table w-full table-zebra">
+        <table data-mobile-cards class="table w-full table-zebra">
             <thead>
                 <tr>
                     <th>Service Details</th>

@@ -11,19 +11,11 @@ class InvoiceController extends Controller
 {
     public function download(Sale $sale)
     {
+        abort_unless(auth()->user()?->canProcessSales(), 403);
+        abort_unless($sale->status === 'completed', 404);
         try {
-            // Check if user has permission to view this sale
-            if (!auth()->user()->can('process_sales')) {
-                abort(403, 'Unauthorized to download invoices.');
-            }
-
             // Load the sale with all related data
             $sale = $sale->load(['customer', 'warehouse', 'user', 'items.product']);
-
-            // Check if sale exists and is completed
-            if (!$sale || $sale->status !== 'completed') {
-                abort(404, 'Sale not found or not completed.');
-            }
 
             // Generate PDF
             $pdf = Pdf::loadView('invoices.print', compact('sale'));

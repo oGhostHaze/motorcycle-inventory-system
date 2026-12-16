@@ -11,6 +11,8 @@ return new class extends Migration
         Schema::table('products', function (Blueprint $table) {
             // Remove foreign key constraint first
             $table->dropForeign(['product_brand_id']);
+            // SQLite cannot drop a column still referenced by a composite index.
+            $table->dropIndex('products_product_brand_id_status_index');
             // Remove columns
             $table->dropColumn(['product_brand_id', 'description', 'part_number', 'oem_number']);
         });
@@ -18,7 +20,7 @@ return new class extends Migration
             // Remove foreign key constraint first
             $table->dropForeign(['brand_id']);
         });
-        Schema::dropIfExists('motorcycle_brands', 'motorcycle_models');
+        Schema::dropIfExists('motorcycle_brands');
     }
 
     public function down()

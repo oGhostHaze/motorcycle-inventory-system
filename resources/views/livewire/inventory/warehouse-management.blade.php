@@ -12,9 +12,11 @@
 
     {{-- Search and Filters --}}
     <x-mary-card class="mb-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <x-responsive-filters id="warehouse-management-filters" :active="(int) ($typeFilter != '') + (int) ($statusFilter != '')" class="grid grid-cols-1 gap-4 md:grid-cols-4 responsive-tablet-grid">
+        <x-slot:search>
             <x-mary-input label="Search warehouses..." wire:model.live.debounce.300ms="search" icon="o-magnifying-glass"
                 placeholder="Name, code, or city" />
+        </x-slot:search>
 
             <x-mary-select label="Type" :options="$typeOptions" wire:model.live="typeFilter" option-value="value"
                 option-label="label" />
@@ -27,7 +29,7 @@
                     wire:click="$set('search', ''); $set('typeFilter', ''); $set('statusFilter', '')"
                     class="btn-outline btn-sm" />
             </div>
-        </div>
+        </x-responsive-filters>
     </x-mary-card>
 
     {{-- Warehouses Grid --}}
@@ -73,7 +75,7 @@
                 </div>
 
                 {{-- Stats --}}
-                <div class="grid grid-cols-3 gap-2 p-3 mb-4 rounded-lg bg-base-200">
+                <div class="grid grid-cols-3 gap-2 p-3 mb-4 rounded-lg bg-base-200 responsive-phone-grid">
                     <div class="text-center">
                         <div class="text-lg font-bold text-info">{{ $warehouse->inventory_count }}</div>
                         <div class="text-xs text-gray-600">Products</div>
@@ -134,20 +136,20 @@
     <x-mary-modal wire:model="showModal" title="{{ $editMode ? 'Edit Warehouse' : 'Create Warehouse' }}"
         box-class="max-w-2xl">
         <div class="space-y-4">
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                 <x-mary-input label="Warehouse Name *" wire:model="name" />
                 <x-mary-input label="Code *" wire:model="code" placeholder="e.g., WH01" />
             </div>
 
             <x-mary-textarea label="Address *" wire:model="address" rows="2" />
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                 <x-mary-input label="City *" wire:model="city" />
                 <x-mary-select label="Type *" :options="$typeOptions" wire:model="type" option-value="value"
                     option-label="label" />
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                 <x-mary-input label="Manager Name" wire:model="manager_name" />
                 <x-mary-input label="Phone" wire:model="phone" />
             </div>
@@ -172,7 +174,7 @@
                     icon="o-magnifying-glass" placeholder="Search by product name or SKU" />
 
                 {{-- Inventory Summary --}}
-                <div class="grid grid-cols-3 gap-4 p-4 rounded-lg bg-base-200">
+                <div class="grid grid-cols-3 gap-4 p-4 rounded-lg bg-base-200 responsive-phone-grid">
                     <div class="text-center">
                         <div class="text-2xl font-bold text-info">{{ count($inventoryData) }}</div>
                         <div class="text-sm text-gray-600">Product Lines</div>

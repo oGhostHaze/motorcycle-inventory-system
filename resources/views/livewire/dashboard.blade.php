@@ -1,6 +1,6 @@
 <div x-data="dashboardCharts()" x-init="initCharts()">
     {{-- Page Header --}}
-    <x-mary-header title="Dashboard" subtitle="Welcome back, {{ auth()->user()->name }}!" separator>
+    <x-mary-header class="responsive-mary-header" title="Dashboard" subtitle="Welcome back, {{ auth()->user()->name }}!" separator>
         <x-slot:actions>
             <x-mary-button icon="o-arrow-path" wire:click="refreshData" class="btn-ghost" tooltip="Refresh Data" />
             <x-mary-dropdown>
@@ -223,7 +223,7 @@
         {{-- Sales & Profit Trend Chart --}}
         <div class="lg:col-span-8">
             <x-mary-card title="Sales & Profit Trend (Last 30 Days)" subtitle="Daily performance comparison"
-                class="h-96">
+                class="h-96 responsive-chart-card">
                 <div class="p-4 h-80">
                     <canvas id="salesProfitChart" class="w-full h-full"></canvas>
                 </div>
@@ -235,7 +235,7 @@
 
         {{-- Profit by Category Chart --}}
         <div class="lg:col-span-4">
-            <x-mary-card title="Profit by Category" subtitle="This month's breakdown" class="h-96">
+            <x-mary-card title="Profit by Category" subtitle="This month's breakdown" class="h-96 responsive-chart-card">
                 <div class="p-4 h-80">
                     <canvas id="profitCategoryChart" class="w-full h-full"></canvas>
                 </div>

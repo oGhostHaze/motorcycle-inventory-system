@@ -174,17 +174,12 @@ Route::middleware([
     // Additional Admin Routes
     Route::middleware(['role:admin'])->prefix('admin')->name('admin.')->group(function () { // Add to the admin middleware group
 
-        Route::get('/settings', function () {
-            return view('placeholder', ['title' => 'System Settings', 'message' => 'Coming Soon']);
-        })->name('settings');
+        Route::get('/settings', \App\Livewire\Admin\SystemSettings::class)->name('settings');
 
-        Route::get('/activity-logs', function () {
-            return view('placeholder', ['title' => 'Activity Logs', 'message' => 'Coming Soon']);
-        })->name('activity-logs');
+        Route::get('/activity-logs', \App\Livewire\Admin\ActivityLogs::class)->name('activity-logs');
 
-        Route::get('/backup', function () {
-            return view('placeholder', ['title' => 'Database Backup', 'message' => 'Coming Soon']);
-        })->name('backup');
+        Route::get('/backup', \App\Livewire\Admin\DatabaseBackups::class)->name('backup');
+        Route::get('/backup/{backup}/download', \App\Http\Controllers\BackupDownloadController::class)->name('backup.download');
     });
     Route::get('/user-manual', UserManual::class)->name('user-manual');
 

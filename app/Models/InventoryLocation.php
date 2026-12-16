@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class InventoryLocation extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'code',

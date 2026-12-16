@@ -1,7 +1,7 @@
-<div class="min-h-screen bg-base-200 hide-all-scrollbarss">
+<div class="min-h-screen bg-base-200 hide-all-scrollbarss pos-page">
     {{-- Header with Shift Status --}}
     <div class="p-4 shadow-sm bg-base-100">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between responsive-page-header">
             <div class="flex items-center space-x-4">
                 @if ($currentShift)
                     <div class="flex items-center space-x-2">
@@ -159,7 +159,7 @@
                 @if (count($cartItems) > 0)
                     <div class="space-y-3">
                         @foreach ($cartItems as $cartKey => $item)
-                            <div class="flex items-center gap-4 p-3 border rounded-lg bg-base-50">
+                            <div class="flex items-center gap-4 p-3 border rounded-lg bg-base-50 pos-cart-item" wire:key="cart-{{ $cartKey }}">
                                 <div class="flex-1">
                                     <div class="flex items-center gap-2">
                                         {{-- Item Type Icon --}}
@@ -200,12 +200,15 @@
                                 {{-- Quantity Controls --}}
                                 <div class="flex items-center gap-2">
                                     <x-mary-button icon="o-minus"
+                                        aria-label="Decrease quantity"
                                         wire:click="decreaseQuantity('{{ $cartKey }}')" class="btn-xs btn-ghost"
                                         :disabled="!$currentShift" />
                                     <x-mary-input wire:model.blur="cartItems.{{ $cartKey }}.quantity"
+                                        aria-label="Quantity for {{ $item['name'] }}" inputmode="numeric"
                                         wire:change="updateCartItemQuantity('{{ $cartKey }}', $event.target.value)"
                                         class="w-16 text-center input-xs" :disabled="!$currentShift" />
                                     <x-mary-button icon="o-plus"
+                                        aria-label="Increase quantity"
                                         wire:click="increaseQuantity('{{ $cartKey }}')" class="btn-xs btn-ghost"
                                         :disabled="!$currentShift || ($item['item_type'] === 'product' && $item['quantity'] >= ($item['available_stock'] ?? 0))" />
                                 </div>
@@ -228,6 +231,7 @@
                                     <div class="w-32">
                                         <div class="flex items-center gap-1">
                                             <x-mary-input wire:model.blur="cartItems.{{ $cartKey }}.price"
+                                                aria-label="Price for {{ $item['name'] }}" inputmode="decimal"
                                                 wire:change="updatePrice('{{ $cartKey }}', $event.target.value)"
                                                 class="text-right input-xs" :disabled="!$currentShift" />
                                             <x-mary-button icon="o-ellipsis-vertical"
@@ -251,12 +255,13 @@
 
                                 {{-- Remove Button --}}
                                 <x-mary-button icon="o-trash" wire:click="removeFromCart('{{ $cartKey }}')"
+                                    aria-label="Remove {{ $item['name'] }} from cart"
                                     class="btn-xs btn-ghost text-error" :disabled="!$currentShift" />
                             </div>
                         @endforeach
 
                         {{-- Cart Actions --}}
-                        <div class="flex gap-2 pt-4 border-t">
+                        <div class="flex gap-2 pt-4 border-t pos-cart-actions">
                             <x-mary-button label="Clear Cart" wire:click="clearCart" class="btn-ghost btn-sm"
                                 :disabled="!$currentShift" />
                             <x-mary-button label="Hold Sale" wire:click="openHoldSaleModal"
@@ -335,11 +340,11 @@
                     @endif
 
                     <div class="flex justify-between">
-                        <span>Tax ({{ $taxRate * 100 }}%):</span>
+                        <span>Tax ({{ $taxRate }}%):</span>
                         <span class="font-medium">₱{{ number_format($taxAmount, 2) }}</span>
                     </div>
 
-                    <div class="flex justify-between pt-3 text-xl font-bold border-t">
+                    <div class="flex justify-between pt-3 text-xl font-bold border-t pos-order-total">
                         <span>Total:</span>
                         <span>₱{{ number_format($totalAmount, 2) }}</span>
                     </div>
@@ -370,6 +375,17 @@
             @endif
         </div>
     </div>
+
+    @if (count($cartItems) > 0)
+        <div class="pos-mobile-checkout hidden bg-base-100 border-base-300" aria-label="Checkout summary">
+            <div class="min-w-0">
+                <div class="text-xs">{{ count($cartItems) }} cart items</div>
+                <div class="font-bold break-words">₱{{ number_format($totalAmount, 2) }}</div>
+            </div>
+            <x-mary-button label="Checkout" icon="o-credit-card" wire:click="openPaymentModal"
+                class="btn-primary" :disabled="!$canCheckout" />
+        </div>
+    @endif
 
     {{-- Individual Price Selection Modal --}}
     <x-mary-modal wire:model="showPriceModal" title="Select Price" class="backdrop-blur">
@@ -888,12 +904,16 @@
 
     {{-- Receipt Print Modal --}}
     <x-mary-modal wire:model="showReceiptModal" title="Sale Completed" subtitle="Transaction processed successfully">
+        <div class="mb-4 text-center">
+            <h3 class="font-semibold">{{ app(\App\Services\Settings::class)->get('business_name') }}</h3>
+            <p class="text-sm">{{ app(\App\Services\Settings::class)->get('receipt_heading') }}</p>
+        </div>
         <div class="space-y-4">
             <div class="p-4 border rounded-lg bg-success/10 border-success/20">
                 <div class="text-center">
                     <x-heroicon-o-check-circle class="w-16 h-16 mx-auto mb-2 text-success" />
                     <h3 class="text-lg font-bold text-success">Sale Completed Successfully!</h3>
-                    <p class="mt-1 text-sm text-success-700">Invoice #{{ $lastInvoiceNumber ?? 'N/A' }}</p>
+                    <p class="mt-1 text-sm text-success-700">Invoice #{{ $receipt['number'] ?? 'N/A' }}</p>
                 </div>
             </div>
 
@@ -902,16 +922,16 @@
                 <div class="space-y-1 text-sm">
                     <div class="flex justify-between">
                         <span>Payment Method:</span>
-                        <span class="capitalize">{{ $lastPaymentMethod ?? 'Cash' }}</span>
+                        <span class="capitalize">{{ $receipt['payment'] ?? 'Cash' }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span>Amount Paid:</span>
-                        <span>₱{{ number_format($lastPaidAmount ?? 0, 2) }}</span>
+                        <span>₱{{ number_format($receipt['paid'] ?? 0, 2) }}</span>
                     </div>
-                    @if (($lastChangeAmount ?? 0) > 0)
+                    @if (($receipt['change'] ?? 0) > 0)
                         <div class="flex justify-between font-medium text-success">
                             <span>Change Given:</span>
-                            <span>₱{{ number_format($lastChangeAmount ?? 0, 2) }}</span>
+                            <span>₱{{ number_format($receipt['change'] ?? 0, 2) }}</span>
                         </div>
                     @endif
                 </div>
@@ -931,8 +951,9 @@
             </div>
         </div>
 
+        <p class="mt-4 text-sm text-center">{{ app(\App\Services\Settings::class)->get('receipt_footer') }}</p>
         <x-slot:actions>
-            <x-mary-button label="Print Receipt" wire:click="printReceipt" class="btn-primary" />
+            <x-mary-button label="Print Receipt" :link="$lastSaleId ? route('invoice.preview', $lastSaleId) : '#'" external class="btn-primary" />
             <x-mary-button label="New Sale" wire:click="startNewSale" class="btn-success" />
         </x-slot:actions>
     </x-mary-modal>

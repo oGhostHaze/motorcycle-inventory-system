@@ -118,7 +118,7 @@
 
     <h3 class="mb-4 text-xl font-semibold text-base-content">Technology Stack</h3>
     <div class="p-4 mb-6 rounded-lg bg-base-100">
-        <div class="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
+        <div class="grid grid-cols-2 gap-4 text-sm md:grid-cols-4 responsive-phone-grid responsive-tablet-grid">
             <div class="text-center">
                 <div class="font-semibold text-primary">Frontend</div>
                 <div class="text-base-content/80">Tailwind CSS, Alpine.js</div>

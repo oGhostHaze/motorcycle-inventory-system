@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ isset($title) ? $title . ' - ' : '' }}{{ config('app.name', 'Laravel') }}</title>
@@ -19,17 +19,17 @@
     @livewireStyles
 </head>
 
-<body class="font-sans antialiased">
+<body class="font-sans antialiased responsive-app">
     <x-banner />
 
     {{-- Top Navigation --}}
-    <x-mary-nav sticky>
+    <x-mary-nav sticky class="app-navigation">
         {{-- Left side - Breadcrumbs or title --}}
 
         <x-slot:brand>
-            <div class="flex gap-4">
+            <div class="flex gap-4 app-brand">
                 <x-application-logo class="w-6 h-6" />
-                <span class="mr-3 text-lg font-semibold">{{ config('app.name') }}</span>
+                <span class="mr-3 text-lg font-semibold">{{ app(\App\Services\Settings::class)->get('business_name') }}</span>
             </div>
         </x-slot:brand>
 
@@ -40,12 +40,12 @@
                 {{-- Notifications --}}
                 <x-mary-dropdown>
                     <x-slot:trigger>
-                        <x-mary-button icon="o-bell" class="btn-ghost btn-sm" tooltip-bottom="Notifications">
+                        <x-mary-button icon="o-bell" class="btn-ghost btn-sm" tooltip-bottom="Notifications" aria-label="Notifications">
                             <x-mary-badge value="3" class="absolute badge-error badge-xs -top-1 -right-1" />
                         </x-mary-button>
                     </x-slot:trigger>
 
-                    <div class="p-4 w-80">
+                    <div class="p-4 w-80 app-notifications">
                         <div class="flex items-center justify-between mb-3">
                             <div class="text-sm font-semibold">Notifications</div>
                             <x-mary-badge value="3 new" class="badge-error badge-xs" />
@@ -77,7 +77,7 @@
                 {{-- Quick Actions --}}
                 <x-mary-dropdown>
                     <x-slot:trigger>
-                        <x-mary-button icon="o-plus" class="btn-primary btn-sm" tooltip-bottom="Quick Actions" />
+                        <x-mary-button icon="o-plus" class="btn-primary btn-sm" tooltip-bottom="Quick Actions" aria-label="Quick Actions" />
                     </x-slot:trigger>
 
                     <div class="w-48 p-3">
@@ -115,14 +115,14 @@
     <x-mary-main with-nav>
 
         {{-- Sidebar --}}
-        <x-slot:sidebar drawer="main-drawer" collapsible class="bg-base-200 lg:bg-inherit">
+        <x-slot:sidebar drawer="main-drawer" collapsible class="bg-base-200 lg:bg-inherit app-sidebar">
             {{-- User Info --}}
             <x-mary-list-item :item="auth()->user()" value="name" sub-value="email" no-separator no-hover
                 class="-mx-2 !-my-2 rounded">
                 <x-slot:actions>
                     <x-mary-dropdown>
                         <x-slot:trigger>
-                            <x-mary-button icon="o-cog-6-tooth" class="btn-ghost btn-sm" />
+                            <x-mary-button icon="o-cog-6-tooth" class="btn-ghost btn-sm" aria-label="Account options" />
                         </x-slot:trigger>
 
                         <x-mary-menu-item title="Profile" icon="o-user" link="{{ route('profile.show') }}" />
@@ -271,7 +271,7 @@
         </x-slot:sidebar>
 
         {{-- Content --}}
-        <x-slot:content class="p-6">
+        <x-slot:content class="p-6 app-content">
             {{ $slot }}
         </x-slot:content>
     </x-mary-main>

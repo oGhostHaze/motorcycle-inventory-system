@@ -16,6 +16,7 @@ use App\Models\Subcategory;
 use App\Models\SupplierProduct;
 use App\Models\WarrantyClaim;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
 class Product extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'category_id',
@@ -70,6 +72,22 @@ class Product extends Model
         'specifications' => 'array',
         'images' => 'array',
     ];
+
+    /** Match every search term, in any order, across product identifiers. */
+    public function scopeSearchTerms(Builder $query, ?string $search): Builder
+    {
+        $terms = preg_split('/\s+/u', trim($search ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+
+        foreach (array_unique($terms) as $term) {
+            $query->where(function (Builder $match) use ($term) {
+                $match->whereLike('name', '%'.$term.'%')
+                    ->orWhereLike('sku', '%'.$term.'%')
+                    ->orWhereLike('barcode', '%'.$term.'%');
+            });
+        }
+
+        return $query;
+    }
 
     // ========== RELATIONSHIPS ==========
 

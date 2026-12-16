@@ -68,7 +68,7 @@
                     1. PO Header Information
                 </div>
                 <div class="collapse-content">
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-2 gap-4 text-sm responsive-phone-grid">
                         <div>
                             <p><strong>Required Fields:</strong></p>
                             <ul class="mt-1 list-disc list-inside">
@@ -184,7 +184,7 @@
     <div class="mb-6 shadow-sm card bg-base-100">
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Reorder Configuration</h4>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                 <div class="p-4 text-center border rounded border-base-300">
                     <x-mary-icon name="o-bell" class="w-8 h-8 mx-auto mb-2 text-warning" />
                     <h5 class="font-semibold">1. Set Triggers</h5>
@@ -286,7 +286,7 @@
     <div class="mb-6 shadow-sm card bg-base-100">
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Receiving Workflow</h4>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-4 responsive-tablet-grid">
                 <div class="p-3 text-center border rounded border-base-300">
                     <x-mary-icon name="o-truck" class="w-6 h-6 mx-auto mb-2 text-primary" />
                     <div class="text-sm font-semibold">Delivery Arrives</div>
@@ -398,7 +398,7 @@
     <div class="mb-6 shadow-sm card bg-base-100">
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Template Benefits</h4>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                 <div class="p-4 text-center rounded bg-primary/10">
                     <x-mary-icon name="o-clock" class="w-8 h-8 mx-auto mb-2 text-primary" />
                     <h5 class="font-semibold">Time Saving</h5>

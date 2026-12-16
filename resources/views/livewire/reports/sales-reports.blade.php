@@ -1,6 +1,6 @@
 <div>
     {{-- Header Section --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-6 responsive-page-header">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Sales Reports</h1>
             <p class="text-gray-600">Comprehensive sales analytics and performance insights</p>
@@ -17,7 +17,7 @@
 
     {{-- Filters Section --}}
     <div class="p-4 mb-6 rounded-lg bg-base-200">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
+        <x-responsive-filters id="sales-reports-filters" :active="(int) ($dateRange != 'today') + (int) ($warehouseFilter != '') + (int) ($statusFilter != 'completed') + (int) ($paymentMethodFilter != '')" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
             {{-- Date Range --}}
             <x-mary-select label="Date Range" wire:model="dateRange" :options="$dateRangeOptions" placeholder="Select period" />
 
@@ -37,7 +37,7 @@
             {{-- Payment Method --}}
             <x-mary-select label="Payment Method" wire:model="paymentMethodFilter" :options="$paymentMethodOptions"
                 placeholder="All Methods" />
-        </div>
+        </x-responsive-filters>
 
         <div class="flex gap-2 mt-4">
             <x-mary-button wire:click="applyFilters" icon="o-funnel" class="btn-primary btn-sm">

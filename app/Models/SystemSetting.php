@@ -9,6 +9,16 @@ class SystemSetting extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        $invalidate = function ($setting) {
+            \Illuminate\Support\Facades\Cache::forget('system-settings.v1');
+            $setting->getConnection()->afterCommit(fn () => \Illuminate\Support\Facades\Cache::forget('system-settings.v1'));
+        };
+        static::saved($invalidate);
+        static::deleted($invalidate);
+    }
+
     protected $fillable = [
         'key',
         'value',
@@ -26,7 +36,8 @@ class SystemSetting extends Model
     {
         return match ($this->type) {
             'integer' => (int) $this->value,
-            'boolean' => (bool) $this->value,
+            'boolean' => filter_var($this->value, FILTER_VALIDATE_BOOLEAN),
+            'decimal' => (float) $this->value,
             'json' => json_decode($this->value, true),
             default => $this->value,
         };

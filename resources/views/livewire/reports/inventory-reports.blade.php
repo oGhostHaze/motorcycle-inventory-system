@@ -1,6 +1,6 @@
 <div>
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-6 responsive-page-header">
         <div>
             <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Inventory Reports</h1>
             <p class="text-gray-600 dark:text-gray-400">Monitor stock levels, valuation, and inventory performance</p>
@@ -14,7 +14,7 @@
 
     {{-- Filters Section --}}
     <x-mary-card title="Filters" class="mb-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-responsive-filters id="inventory-reports-filters" :active="(int) ($reportType != 'stock_levels') + (int) ($warehouse != '') + (int) ($category != '') + (int) ($stockStatus != '')" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {{-- Report Type --}}
             <x-mary-select label="Report Type" wire:model.live="reportType" :options="$filterOptions['reportTypes']" />
 
@@ -35,7 +35,7 @@
                 <x-mary-datetime label="Date From" wire:model.live="dateFrom" type="date" />
                 <x-mary-datetime label="Date To" wire:model.live="dateTo" type="date" />
             @endif
-        </div>
+        </x-responsive-filters>
     </x-mary-card>
 
     {{-- Summary Cards --}}

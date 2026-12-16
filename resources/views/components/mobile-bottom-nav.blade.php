@@ -1,328 +1,135 @@
-<div class="fixed bottom-0 left-0 right-0 z-30 border-t lg:hidden bg-base-100 border-base-300">
-    <div class="grid h-16 grid-cols-5">
-        {{-- Dashboard --}}
-        <a href="{{ route('dashboard') }}"
-            class="flex flex-col items-center justify-center text-xs {{ request()->routeIs('dashboard') ? 'text-primary' : 'text-base-content/60' }}">
-            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
-                </path>
-            </svg>
-            <span>Home</span>
-        </a>
+@php
+    // Keep the same role visibility as the desktop sidebar.
+    $user = auth()->user();
+    $admin = $user->role === 'admin' || $user->email === 'admin@motoshop.com' || $user->isAdmin() || $user->id === 1;
+    $manager = $admin || $user->isManager();
+    $sales = $manager || $user->isCashier();
+    $inventory = $manager || $user->isWarehouseStaff();
+    $groups = [
+        'Inventory' => $inventory ? [
+            ['Products', 'inventory.products', 'o-cube'],
+            ['Services', 'inventory.services', 'o-wrench-screwdriver'],
+            ['Categories', 'inventory.categories', 'o-tag'],
+            ['Stock Levels', 'inventory.stock-levels', 'o-chart-bar'],
+            ['Stock Movements', 'inventory.stock-movements', 'o-arrow-path'],
+            ['Stock Adjustments', 'inventory.stock-adjustments', 'o-adjustments-horizontal'],
+            ['Low Stock Alerts', 'inventory.low-stock-alerts', 'o-exclamation-triangle'],
+            ['Warehouses', 'inventory.warehouses', 'o-building-office'],
+            ['Inventory Locations', 'inventory.locations', 'o-map-pin'],
+        ] : [],
+        'Sales' => $sales ? [
+            ['Point of Sale', 'sales.pos', 'o-shopping-cart'],
+            ['Sales History', 'sales.history', 'o-document-text'],
+            ['Returns & Exchanges', 'sales.returns', 'o-arrow-uturn-left'],
+            ['Shift Management', 'sales.shifts', 'o-clock'],
+            ['Customers', 'sales.customers', 'o-users'],
+        ] : [],
+        'Purchasing' => $inventory ? [
+            ['Purchase Orders', 'purchasing.purchase-orders', 'o-document-plus'],
+            ['Suppliers', 'purchasing.suppliers', 'o-truck'],
+        ] : [],
+        'Reports' => $manager ? [
+            ['Sales Reports', 'reports.sales', 'o-chart-bar'],
+            ['Inventory Reports', 'reports.inventory', 'o-cube'],
+            ['Financial Reports', 'reports.financial', 'o-banknotes'],
+            ['Customer Reports', 'reports.customers', 'o-users'],
+        ] : [],
+        'Administration' => $admin ? [
+            ['Warranty Tracking', 'admin.warranty-tracking', 'o-shield-check'],
+            ['User Management', 'admin.users', 'o-users'],
+            ['Recompute Totals', 'admin.recompute', 'o-calculator'],
+            ['System Settings', 'admin.settings', 'o-adjustments-horizontal'],
+            ['Activity Logs', 'admin.activity-logs', 'o-clipboard-document-list'],
+            ['Database Backup', 'admin.backup', 'o-server'],
+        ] : [],
+        'Account' => [
+            ['Profile', 'profile.show', 'o-user'],
+            ['User Manual', 'user-manual', 'o-book-open'],
+        ],
+    ];
+@endphp
 
-        {{-- Point of Sale --}}
-        <a href="{{ route('sales.pos') }}"
-            class="flex flex-col items-center justify-center text-xs {{ request()->routeIs('sales.pos*') ? 'text-primary' : 'text-base-content/60' }}">
-            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5M17 13v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6">
-                </path>
-            </svg>
-            <span>POS</span>
-        </a>
+<nav class="mobile-bottom-navigation fixed bottom-0 left-0 right-0 z-40 border-t lg:hidden bg-base-100 border-base-300"
+    aria-label="Mobile navigation" x-data="{
+        panel: null,
+        close() {
+            const previous = this.panel;
+            this.panel = null;
+            if (previous) this.$nextTick(() => this.$refs[previous + 'Trigger'].focus());
+        },
+        toggle(name) { this.panel === name ? this.close() : this.panel = name; }
+    }" @keydown.escape.window="if (panel) close()" x-on:livewire:navigated.window="panel = null"
+    @resize.window="if (window.innerWidth >= 1024) panel = null">
+    <div x-cloak x-show="panel !== null" class="fixed inset-0 bg-black/40" @click="close()" aria-hidden="true"></div>
 
-        {{-- Inventory (with dropdown trigger) --}}
-        <button onclick="toggleInventoryMenu()"
-            class="flex flex-col items-center justify-center text-xs {{ request()->routeIs('inventory.*') ? 'text-primary' : 'text-base-content/60' }}">
-            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-            </svg>
-            <span>Inventory</span>
-        </button>
-
-        {{-- Sales --}}
-        <a href="{{ route('sales.history') }}"
-            class="flex flex-col items-center justify-center text-xs {{ request()->routeIs('sales.history*') || request()->routeIs('sales.reports*') ? 'text-primary' : 'text-base-content/60' }}">
-            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
-                </path>
-            </svg>
-            <span>Sales</span>
-        </a>
-
-        {{-- More (with menu trigger) --}}
-        <button onclick="toggleMoreMenu()"
-            class="flex flex-col items-center justify-center text-xs text-base-content/60">
-            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                    d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z">
-                </path>
-            </svg>
-            <span>More</span>
-        </button>
-    </div>
-
-    {{-- Inventory Quick Menu Popup --}}
-    <div id="inventory-menu"
-        class="absolute left-0 right-0 hidden border-t shadow-lg bottom-16 bg-base-100 border-base-300">
-
-        <div class="grid grid-cols-3 gap-2 p-4">
-            <a href="{{ route('inventory.products') }}"
-                class="flex flex-col items-center p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('inventory.products*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideInventoryMenu()">
-                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                </svg>
-                <span class="text-xs">Products</span>
-            </a>
-
-            <a href="{{ route('inventory.services') }}"
-                class="flex flex-col items-center p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('inventory.services*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideInventoryMenu()">
-                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                    </path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-                <span class="text-xs">Services</span>
-            </a>
-
-            <a href="{{ route('inventory.categories') }}"
-                class="flex flex-col items-center p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('inventory.categories*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideInventoryMenu()">
-                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
-                    </path>
-                </svg>
-                <span class="text-xs">Categories</span>
-            </a>
-
-            <a href="{{ route('inventory.stock-movements') }}"
-                class="flex flex-col items-center p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('inventory.stock-movements*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideInventoryMenu()">
-                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
-                </svg>
-                <span class="text-xs">Movements</span>
-            </a>
-
-            <a href="{{ route('inventory.stock-adjustments') }}"
-                class="flex flex-col items-center p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('inventory.stock-adjustments*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideInventoryMenu()">
-                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4">
-                    </path>
-                </svg>
-                <span class="text-xs">Adjustments</span>
-            </a>
-
-            <a href="{{ route('inventory.locations') }}"
-                class="flex flex-col items-center p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('inventory.locations*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideInventoryMenu()">
-                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-                <span class="text-xs">Locations</span>
-            </a>
-        </div>
-    </div>
-
-    {{-- More Menu Popup --}}
-    <div id="more-menu"
-        class="absolute left-0 right-0 hidden border-t shadow-lg bottom-16 bg-base-100 border-base-300">
-
-        <div class="p-4 space-y-2">
-            <a href="{{ route('sales.customers') }}"
-                class="flex items-center gap-3 p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('sales.customers*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideMoreMenu()">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z">
-                    </path>
-                </svg>
-                <span>Customers</span>
-            </a>
-
-            <a href="{{ route('reports.sales') }}"
-                class="flex items-center gap-3 p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('reports.sales*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideMoreMenu()">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
-                    </path>
-                </svg>
-                <span>Reports</span>
-            </a>
-
-            <a href="{{ route('sales.shifts') }}"
-                class="flex items-center gap-3 p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('sales.shifts*') ? 'bg-primary text-primary-content' : '' }}"
-                onclick="hideMoreMenu()">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-                <span>Shifts</span>
-            </a>
-
-            @can('admin-access')
-                <div class="pt-2 mt-2 border-t border-base-300">
-                    <a href="{{ route('admin.users') }}"
-                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('admin.users*') ? 'bg-primary text-primary-content' : '' }}"
-                        onclick="hideMoreMenu()">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
-                            </path>
-                        </svg>
-                        <span>Users</span>
-                    </a>
-
-                    <a href="{{ route('admin.settings') }}"
-                        class="flex items-center gap-3 p-3 rounded-lg hover:bg-base-200 {{ request()->routeIs('admin.settings*') ? 'bg-primary text-primary-content' : '' }}"
-                        onclick="hideMoreMenu()">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                            </path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        </svg>
-                        <span>Settings</span>
-                    </a>
-                </div>
-            @endcan
-
-            <div class="pt-2 mt-2 border-t border-base-300">
-                <a href="{{ route('profile.show') }}"
-                    class="flex items-center gap-3 p-3 rounded-lg hover:bg-base-200" onclick="hideMoreMenu()">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                    </svg>
-                    <span>Profile</span>
-                </a>
-
-                <form method="POST" action="{{ route('logout') }}">
+    @foreach (['inventory' => 'Inventory', 'more' => 'More'] as $panel => $title)
+        <section x-cloak x-show="panel === '{{ $panel }}'" x-trap.inert.noscroll="panel === '{{ $panel }}'"
+            id="mobile-{{ $panel }}-panel" role="dialog" aria-modal="true" aria-labelledby="mobile-{{ $panel }}-title"
+            class="mobile-navigation-panel absolute inset-x-0 bottom-full border-t bg-base-100 border-base-300 p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h2 id="mobile-{{ $panel }}-title" class="text-lg font-semibold">{{ $title }}</h2>
+                <button type="button" class="btn btn-ghost btn-circle" aria-label="Close {{ $title }} menu" @click="close()">
+                    <x-mary-icon name="o-x-mark" class="w-5 h-5" />
+                </button>
+            </div>
+            @foreach ($groups as $heading => $links)
+                @if (count($links) && ($panel === 'more' || $heading === 'Inventory'))
+                    <h3 class="text-sm font-semibold mt-4 mb-2">{{ $heading }}</h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                        @foreach ($links as [$label, $route, $icon])
+                            <li>
+                                <a href="{{ route($route) }}" @click="panel = null"
+                                    @if(request()->routeIs($route)) aria-current="page" @endif
+                                    class="flex items-center gap-3 rounded-lg p-3 {{ request()->routeIs($route) ? 'bg-primary text-primary-content' : 'hover:bg-base-200' }}">
+                                    <x-mary-icon :name="$icon" class="w-5 h-5 shrink-0" />
+                                    <span>{{ $label }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            @endforeach
+            @if ($panel === 'more')
+                @if (Laravel\Jetstream\Jetstream::hasApiFeatures())
+                    <a href="{{ route('api-tokens.index') }}" class="flex items-center gap-3 rounded-lg p-3 hover:bg-base-200">API Tokens</a>
+                @endif
+                <form method="POST" action="{{ route('logout') }}" class="mt-3">
                     @csrf
-                    <button type="submit"
-                        class="flex items-center w-full gap-3 p-3 text-left rounded-lg hover:bg-base-200"
-                        onclick="hideMoreMenu()">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                            </path>
-                        </svg>
-                        <span>Logout</span>
+                    <button type="submit" class="btn btn-ghost w-full justify-start">
+                        <x-mary-icon name="o-power" class="w-5 h-5" /> Logout
                     </button>
                 </form>
-            </div>
-        </div>
+            @endif
+        </section>
+    @endforeach
+
+    <div class="relative flex h-16 bg-base-100 mobile-navigation-items">
+        <a href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif
+            class="mobile-navigation-item {{ request()->routeIs('dashboard') ? 'text-primary' : 'text-base-content/60' }}">
+            <x-mary-icon name="o-home" class="w-6 h-6" /><span>Home</span>
+        </a>
+        @if ($sales)
+            <a href="{{ route('sales.pos') }}" @if(request()->routeIs('sales.pos')) aria-current="page" @endif
+                class="mobile-navigation-item {{ request()->routeIs('sales.pos') ? 'text-primary' : 'text-base-content/60' }}">
+                <x-mary-icon name="o-shopping-cart" class="w-6 h-6" /><span>POS</span>
+            </a>
+        @endif
+        @if ($inventory)
+            <button type="button" x-ref="inventoryTrigger" @click="toggle('inventory')" :aria-expanded="(panel === 'inventory').toString()"
+                aria-controls="mobile-inventory-panel" aria-haspopup="dialog"
+                class="mobile-navigation-item {{ request()->routeIs('inventory.*') ? 'text-primary' : 'text-base-content/60' }}">
+                <x-mary-icon name="o-cube" class="w-6 h-6" /><span>Inventory</span>
+            </button>
+        @endif
+        @if ($sales)
+            <a href="{{ route('sales.history') }}" @if(request()->routeIs('sales.history')) aria-current="page" @endif
+                class="mobile-navigation-item {{ request()->routeIs('sales.history') ? 'text-primary' : 'text-base-content/60' }}">
+                <x-mary-icon name="o-document-text" class="w-6 h-6" /><span>Sales</span>
+            </a>
+        @endif
+        <button type="button" x-ref="moreTrigger" @click="toggle('more')" :aria-expanded="(panel === 'more').toString()"
+            aria-controls="mobile-more-panel" aria-haspopup="dialog" class="mobile-navigation-item text-base-content/60">
+            <x-mary-icon name="o-ellipsis-horizontal" class="w-6 h-6" /><span>More</span>
+        </button>
     </div>
-</div>
-
-{{-- Pure JavaScript for Bottom Navigation --}}
-<script>
-    let inventoryMenuOpen = false;
-    let moreMenuOpen = false;
-
-    function toggleInventoryMenu() {
-        const inventoryMenu = document.getElementById('inventory-menu');
-        const moreMenu = document.getElementById('more-menu');
-
-        if (inventoryMenuOpen) {
-            hideInventoryMenu();
-        } else {
-            // Close more menu if open
-            if (moreMenuOpen) {
-                hideMoreMenu();
-            }
-
-            inventoryMenu.classList.remove('hidden');
-            inventoryMenuOpen = true;
-
-            // Add event listener to close when clicking outside
-            setTimeout(() => {
-                document.addEventListener('click', closeInventoryMenuOutside);
-            }, 100);
-        }
-    }
-
-    function hideInventoryMenu() {
-        const inventoryMenu = document.getElementById('inventory-menu');
-        inventoryMenu.classList.add('hidden');
-        inventoryMenuOpen = false;
-        document.removeEventListener('click', closeInventoryMenuOutside);
-    }
-
-    function closeInventoryMenuOutside(event) {
-        const inventoryMenu = document.getElementById('inventory-menu');
-        const inventoryButton = event.target.closest('button');
-
-        if (!inventoryMenu.contains(event.target) &&
-            (!inventoryButton || !inventoryButton.onclick || inventoryButton.onclick.toString().indexOf(
-                'toggleInventoryMenu') === -1)) {
-            hideInventoryMenu();
-        }
-    }
-
-    function toggleMoreMenu() {
-        const moreMenu = document.getElementById('more-menu');
-        const inventoryMenu = document.getElementById('inventory-menu');
-
-        if (moreMenuOpen) {
-            hideMoreMenu();
-        } else {
-            // Close inventory menu if open
-            if (inventoryMenuOpen) {
-                hideInventoryMenu();
-            }
-
-            moreMenu.classList.remove('hidden');
-            moreMenuOpen = true;
-
-            // Add event listener to close when clicking outside
-            setTimeout(() => {
-                document.addEventListener('click', closeMoreMenuOutside);
-            }, 100);
-        }
-    }
-
-    function hideMoreMenu() {
-        const moreMenu = document.getElementById('more-menu');
-        moreMenu.classList.add('hidden');
-        moreMenuOpen = false;
-        document.removeEventListener('click', closeMoreMenuOutside);
-    }
-
-    function closeMoreMenuOutside(event) {
-        const moreMenu = document.getElementById('more-menu');
-        const moreButton = event.target.closest('button');
-
-        if (!moreMenu.contains(event.target) &&
-            (!moreButton || !moreButton.onclick || moreButton.onclick.toString().indexOf('toggleMoreMenu') === -1)) {
-            hideMoreMenu();
-        }
-    }
-
-    // Close menus on navigation
-    document.addEventListener('livewire:navigated', function() {
-        hideInventoryMenu();
-        hideMoreMenu();
-    });
-</script>
-
-{{-- Add padding to body to account for bottom nav --}}
-<style>
-    @media (max-width: 1023px) {
-        body {
-            padding-bottom: 4rem;
-            /* 64px for bottom nav */
-        }
-    }
-
-    .safe-area-bottom {
-        padding-bottom: env(safe-area-inset-bottom);
-    }
-</style>
+</nav>

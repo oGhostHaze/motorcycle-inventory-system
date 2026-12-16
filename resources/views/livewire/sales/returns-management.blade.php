@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Returns & Exchanges" subtitle="Manage product returns and exchanges" separator>
+    <x-mary-header class="responsive-mary-header" title="Returns & Exchanges" subtitle="Manage product returns and exchanges" separator>
         <x-slot:actions>
             <x-mary-button label="New Return" wire:click="openReturnModal" icon="o-arrow-uturn-left" class="btn-primary" />
             <x-mary-button icon="o-arrow-path" wire:click="$refresh" class="btn-ghost" tooltip="Refresh" />
@@ -9,7 +9,7 @@
 
     {{-- Summary Stats --}}
 
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
         <x-mary-stat title="Total Returns" value="{{ number_format($totalReturns) }}" icon="o-arrow-uturn-left"
             color="text-primary" />
         <x-mary-stat title="Pending Returns" value="{{ number_format($pendingReturns) }}" icon="o-clock"
@@ -22,18 +22,20 @@
 
     {{-- Filters --}}
     <x-mary-card class="mb-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-responsive-filters id="returns-management-filters" :active="(int) ($statusFilter != '') + (int) ($typeFilter != '') + (int) ($reasonFilter != '')" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-slot:search>
             <x-mary-input label="Search" wire:model.live.debounce.300ms="search" icon="o-magnifying-glass"
                 placeholder="Search return number, invoice..." />
+        </x-slot:search>
 
             <x-mary-select label="Status" wire:model.live="statusFilter" :options="$filterOptions['statuses']" />
 
             <x-mary-select label="Type" wire:model.live="typeFilter" :options="$filterOptions['types']" />
 
             <x-mary-select label="Reason" wire:model.live="reasonFilter" :options="$filterOptions['reasons']" />
-        </div>
+        </x-responsive-filters>
 
-        <div class="grid grid-cols-1 gap-4 mt-4 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-4 mt-4 md:grid-cols-3 responsive-tablet-grid">
             <x-mary-select label="Date Range" wire:model.live="dateFilter" :options="$filterOptions['dates']" />
 
             @if ($dateFilter === 'custom')
@@ -50,7 +52,7 @@
     {{-- Returns Table --}}
     <x-mary-card>
         <div class="min-h-screen overflow-x-auto">
-            <table class="table h-full table-zebra">
+            <table data-mobile-cards class="table h-full table-zebra">
                 <thead>
                     <tr>
                         <th>Return #</th>
@@ -178,7 +180,7 @@
                 {{-- Sale Information --}}
                 <div class="p-4 rounded-lg bg-base-200">
                     <h4 class="mb-3 font-semibold">Sale Information</h4>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-2 gap-4 text-sm responsive-phone-grid">
                         <div><strong>Invoice:</strong> {{ $selectedSale->invoice_number }}</div>
                         <div><strong>Date:</strong> {{ $selectedSale->created_at->format('M d, Y H:i') }}</div>
                         <div><strong>Customer:</strong> {{ $selectedSale->customer->name ?? 'Walk-in Customer' }}</div>
@@ -187,7 +189,7 @@
                 </div>
 
                 {{-- Return Details --}}
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                     <x-mary-select label="Return Type" wire:model.live="returnType" required :options="[
                         ['id' => 'refund', 'name' => 'Refund'],
                         ['id' => 'exchange', 'name' => 'Exchange'],
@@ -328,7 +330,7 @@
         @if ($selectedReturn)
             <div class="space-y-6">
                 {{-- Return Information --}}
-                <div class="grid grid-cols-2 gap-6">
+                <div class="grid grid-cols-2 gap-6 responsive-phone-grid">
                     <div class="space-y-3">
                         <h4 class="font-semibold">Return Information</h4>
                         <div class="space-y-2 text-sm">

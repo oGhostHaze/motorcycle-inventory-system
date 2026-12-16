@@ -348,7 +348,7 @@ class SupplierManagement extends Component
                 // Set as preferred and unset others for this product
                 SupplierProduct::where('product_id', $supplierProduct->product_id)
                     ->where('id', '!=', $supplierProductId)
-                    ->update(['is_preferred' => false]);
+                    ->get()->each(fn ($other) => $other->update(['is_preferred' => false]));
 
                 $supplierProduct->update(['is_preferred' => true]);
             }

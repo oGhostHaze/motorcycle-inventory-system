@@ -15,6 +15,7 @@ class User extends Authenticatable
 {
     use HasApiTokens;
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
     use HasProfilePhoto;
     use HasTeams;
     use Notifiable;

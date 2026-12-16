@@ -196,16 +196,14 @@ class InventoryLocationManagement extends Component
                 ]);
 
                 // Update inventories to use new location
-                \DB::table('inventories')
-                    ->where('location_legacy', $legacyLocation)
-                    ->update(['inventory_location_id' => $location->id]);
+                \App\Models\Inventory::where('location_legacy', $legacyLocation)->get()
+                    ->each(fn ($inventory) => $inventory->update(['inventory_location_id' => $location->id]));
 
                 $migrated++;
             } else {
                 // Update inventories to use existing location
-                \DB::table('inventories')
-                    ->where('location_legacy', $legacyLocation)
-                    ->update(['inventory_location_id' => $existing->id]);
+                \App\Models\Inventory::where('location_legacy', $legacyLocation)->get()
+                    ->each(fn ($inventory) => $inventory->update(['inventory_location_id' => $existing->id]));
 
                 $skipped++;
             }

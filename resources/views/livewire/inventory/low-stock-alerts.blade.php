@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Low Stock Alerts" subtitle="Monitor and manage low inventory alerts" separator>
+    <x-mary-header class="responsive-mary-header" title="Low Stock Alerts" subtitle="Monitor and manage low inventory alerts" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search products..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -19,7 +19,7 @@
     </x-mary-header>
 
     {{-- Summary Stats --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <x-mary-stat title="Total Alerts" description="Active low stock alerts" value="{{ $totalAlerts }}"
             icon="o-exclamation-triangle" color="text-warning" />
 
@@ -31,7 +31,7 @@
     </div>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+    <x-responsive-filters id="low-stock-alerts-filters" :active="(int) ($warehouseFilter != '') + (int) ($statusFilter != 'active') + (int) ($severityFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
         <x-mary-select placeholder="All Warehouses" :options="$filterOptions['warehouses']" wire:model.live="warehouseFilter"
             option-value="value" option-label="label" />
         <x-mary-select placeholder="All Status" :options="$filterOptions['statuses']" wire:model.live="statusFilter" option-value="value"
@@ -41,12 +41,12 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Alerts Table --}}
     <x-mary-card>
         <div class="overflow-x-auto">
-            <table class="table table-zebra">
+            <table data-mobile-cards class="table table-zebra">
                 <thead>
                     <tr>
                         <th>

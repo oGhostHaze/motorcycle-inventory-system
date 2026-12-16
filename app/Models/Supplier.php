@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 class Supplier extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'name',

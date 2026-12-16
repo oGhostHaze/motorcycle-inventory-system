@@ -77,7 +77,8 @@ class PointOfSale extends Component
     public $openingNotes = '';
 
     // Tax rate (configurable)
-    public $taxRate = 0; // 12% VAT
+    #[\Livewire\Attributes\Locked]
+    public $taxRate = 0; // Percentage, e.g. 12 means 12%.
 
     public $showHeldSalesModal = false;
     public $heldSales = [];
@@ -106,8 +107,21 @@ class PointOfSale extends Component
     public $serviceResults = [];
     public $showServiceModal = false;
 
+    public bool $showReceiptModal = false;
+    #[\Livewire\Attributes\Locked]
+    public ?int $lastSaleId = null;
+    #[\Livewire\Attributes\Locked]
+    public array $receipt = [];
+
+    public function startNewSale(): void
+    {
+        $this->showReceiptModal = false;
+        $this->resetSale();
+    }
+
     public function mount()
     {
+        $this->taxRate = app(\App\Services\Settings::class)->get('pos_tax_percent');
         $this->loadCurrentShift();
 
         // Set default warehouse from current shift or first available
@@ -846,6 +860,7 @@ class PointOfSale extends Component
                 'subtotal' => $this->subtotal,
                 'discount_amount' => $this->discountAmount,
                 'tax_amount' => $this->taxAmount,
+                'tax_rate' => $this->taxRate,
                 'total_amount' => $this->totalAmount,
                 'paid_amount' => $this->paidAmount,
                 'change_amount' => $this->changeAmount,
@@ -878,6 +893,9 @@ class PointOfSale extends Component
 
             DB::commit();
 
+            $this->lastSaleId = $sale->id;
+            $this->receipt = ['number' => $sale->invoice_number, 'payment' => $sale->payment_method, 'paid' => $sale->paid_amount, 'change' => $sale->change_amount];
+            $this->showReceiptModal = true;
             $this->success('Sale completed successfully! Invoice: ' . $sale->invoice_number);
             $this->resetSale();
             $this->showPaymentModal = false;
@@ -1089,6 +1107,7 @@ class PointOfSale extends Component
 
     public function resetSale()
     {
+        $this->taxRate = app(\App\Services\Settings::class)->get('pos_tax_percent');
         $this->cartItems = [];
         $this->selectedCustomer = null;
         $this->discountAmount = 0;
@@ -1450,6 +1469,7 @@ class PointOfSale extends Component
                 'subtotal' => $this->subtotal,
                 'discount_amount' => $this->discountAmount,
                 'tax_amount' => $this->taxAmount,
+                'tax_rate' => $this->taxRate,
                 'total_amount' => $this->totalAmount,
                 'paid_amount' => 0,
                 'change_amount' => 0,
@@ -1529,6 +1549,7 @@ class PointOfSale extends Component
             // Load held sale data
             $this->selectedCustomer = $heldSale->customer_id;
             $this->selectedWarehouse = $heldSale->warehouse_id;
+            $this->taxRate = $heldSale->tax_rate ?? ($heldSale->subtotal > 0 ? (float) $heldSale->tax_amount / (float) $heldSale->subtotal * 100 : 0);
             $this->discountAmount = $heldSale->discount_amount;
             $this->saleNotes = str_replace('HELD SALE: ', '', $heldSale->notes);
 

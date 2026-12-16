@@ -1,0 +1,184 @@
+/* Adaptations are deliberately bounded so the desktop design stays intact. */
+.responsive-filter-fields, .responsive-filter-search { display: contents; }
+.mobile-secondary-actions, .mobile-secondary-action-items { display: contents; }
+
+@media screen and (max-width: 1023px) {
+    .responsive-app {
+        --mobile-navigation-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+        padding-bottom: var(--mobile-navigation-height);
+    }
+
+    .responsive-app .app-content {
+        min-width: 0;
+        padding: 1rem;
+    }
+
+    .app-brand {
+        align-items: center;
+        gap: .5rem;
+        min-width: 0;
+    }
+
+    .app-brand > svg { flex-shrink: 0; }
+    .app-brand > span { margin-right: 0; overflow-wrap: anywhere; font-size: 1rem; }
+    .app-navigation > div { gap: .5rem; padding-inline: .75rem; }
+    .app-navigation > div > :first-child { flex: 1; min-width: 0; }
+    .app-navigation > div > :last-child { width: auto; flex-shrink: 0; }
+    .app-notifications { width: min(20rem, calc(100vw - 2rem)); }
+
+    .responsive-app .dropdown-content {
+        max-width: calc(100vw - 2rem);
+    }
+
+    .responsive-app .grid > *, .responsive-app .flex-1 { min-width: 0; }
+    .responsive-app h1, .responsive-app h2, .responsive-app h3 { overflow-wrap: anywhere; }
+    .responsive-page-header { flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+    .responsive-page-header > :last-child { flex-wrap: wrap; }
+    .responsive-mary-header > .flex { gap: 1rem; }
+    .responsive-mary-header > .flex > * { min-width: 0; }
+    .responsive-mary-header > .flex > :last-child { flex-wrap: wrap; }
+    .responsive-app .btn, .responsive-guest button, .responsive-guest [type="submit"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    .responsive-app .input, .responsive-app .select, .responsive-app .textarea,
+    .responsive-guest input:not([type="checkbox"]):not([type="radio"]) {
+        font-size: 16px;
+        min-height: 44px;
+        max-width: 100%;
+    }
+    .responsive-app :focus-visible, .responsive-guest :focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    .mobile-bottom-navigation {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+    }
+    .mobile-navigation-item {
+        display: flex;
+        flex: 1 1 0;
+        min-width: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .25rem;
+        font-size: .75rem;
+    }
+    .mobile-navigation-panel {
+        max-height: calc(100dvh - var(--mobile-navigation-height) - 1rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    .responsive-app .modal {
+        height: var(--visual-viewport-height, 100dvh);
+        min-height: 0;
+        bottom: auto;
+        top: var(--visual-viewport-top, 0px);
+        padding: max(.5rem, env(safe-area-inset-top, 0px)) .5rem max(.5rem, env(safe-area-inset-bottom, 0px));
+    }
+    .responsive-app .modal-box {
+        width: calc(100vw - 1rem);
+        max-width: min(48rem, calc(100vw - 1rem));
+        max-height: calc(var(--visual-viewport-height, 100dvh) - 1rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 1.25rem;
+        scroll-padding-block: 1rem;
+    }
+    .responsive-app .modal-action { flex-wrap: wrap; gap: .5rem; }
+    .responsive-app .jetstream-modal { max-height: var(--visual-viewport-height, 100dvh); }
+    .responsive-app .jetstream-modal > [x-trap] { max-height: calc(var(--visual-viewport-height, 100dvh) - 3rem); overflow-y: auto; }
+
+    .responsive-table-container { max-width: 100%; overscroll-behavior-x: contain; }
+    .responsive-table-container[data-scrollable="true"]::before {
+        content: 'Scroll horizontally to see all columns';
+        display: block;
+        font-size: .75rem;
+        padding: .5rem 0;
+    }
+    .responsive-table-container[data-scrollable="true"] { scrollbar-width: thin; }
+    .responsive-table-container[data-scrollable="true"]::-webkit-scrollbar { display: block; height: 6px; }
+    .responsive-table-container[data-scrollable="true"]::-webkit-scrollbar-thumb { background: currentColor; border-radius: 3px; }
+    .responsive-app canvas { max-width: 100%; }
+    .responsive-app .responsive-chart-card { height: auto; }
+    .responsive-app .swap { min-width: 44px; min-height: 44px; }
+    .responsive-app .stat-value { white-space: normal; overflow-wrap: anywhere; font-size: clamp(1.5rem, 5vw, 2.25rem); }
+    .pos-cart-item { flex-wrap: wrap; }
+    .pos-cart-item > :first-child { flex-basis: 100%; }
+    .pos-cart-actions { flex-wrap: wrap; }
+    .pos-cart-item .w-32 { width: 10rem; }
+    .pos-cart-item .w-20 { width: auto; margin-left: auto; overflow-wrap: anywhere; }
+    .responsive-app .pos-mobile-checkout {
+        position: fixed;
+        bottom: var(--mobile-navigation-height);
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: .75rem max(1rem, env(safe-area-inset-right, 0px)) .75rem max(1rem, env(safe-area-inset-left, 0px));
+        border-top: 1px solid;
+    }
+    .pos-page { padding-bottom: 6rem; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+    .responsive-app .responsive-tablet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .responsive-app .responsive-tablet-grid > [class*="md:col-span-"] { grid-column: 1 / -1; }
+}
+
+@media screen and (max-width: 767px) {
+    .responsive-app .responsive-page-header { flex-direction: column; align-items: stretch; }
+    .responsive-page-header > * { width: 100%; min-width: 0; }
+    .responsive-page-header > :last-child { justify-content: flex-start; }
+    .responsive-filter-fields.is-collapsed { display: none; }
+    .responsive-app .responsive-phone-grid { grid-template-columns: minmax(0, 1fr); }
+    .responsive-app .responsive-phone-grid > * { grid-column: auto; }
+    .responsive-app .mobile-secondary-actions { display: block; position: relative; }
+    .mobile-secondary-action-items {
+        display: flex; flex-wrap: wrap; gap: .5rem; position: absolute; top: 100%; left: 0;
+        z-index: 20; min-width: 12rem; padding: .75rem;
+        background: var(--color-base-100, oklch(var(--b1)));
+        border: 1px solid currentColor; border-radius: .5rem;
+    }
+    .mobile-secondary-action-items.is-collapsed { display: none; }
+    .responsive-mary-header > .flex { flex-direction: column; align-items: stretch; }
+    .responsive-mary-header > .flex > * { width: 100%; }
+    .responsive-app .app-content { padding: .75rem; }
+    .responsive-app .modal-box { padding: 1rem; }
+    .responsive-app .modal-action > .btn { flex: 1 1 auto; }
+    .responsive-guest .p-8 { padding: 1.25rem; }
+
+    /* Same table, same controls, same Livewire state; only the presentation changes. */
+    .responsive-table-container:has(> .responsive-records) { overflow: visible; min-height: 0; }
+    .responsive-records, .responsive-records > tbody { display: block; width: 100%; }
+    .responsive-records > thead { display: block; }
+    .responsive-records > thead > tr { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .responsive-records > thead th:not(.responsive-column-control) {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .responsive-records > thead th.responsive-column-control {
+        display: flex; align-items: center; gap: .5rem; width: auto; min-height: 44px; padding: .5rem;
+    }
+    .responsive-records > tbody > tr:not(.hidden):not([hidden]) {
+        display: block; margin-bottom: 1rem; border: 1px solid; border-radius: .75rem; padding: .5rem;
+    }
+    .responsive-records > tbody > tr > td {
+        display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+        gap: .5rem 1rem; width: 100%; height: auto; padding: .5rem; white-space: normal;
+        overflow-wrap: anywhere; text-align: left;
+    }
+    .responsive-records > tbody > tr > td[data-label]:not([data-label=""])::before {
+        content: attr(data-label); flex: 0 0 6rem; font-size: .875rem; font-weight: 600;
+    }
+    .responsive-records > tbody > tr > td > * { min-width: 0; max-width: 100%; }
+    .responsive-records > tbody > tr > td > .flex { flex-wrap: wrap; }
+    .responsive-records > tbody > tr > td[colspan] { display: block; }
+    .responsive-records .dropdown-content { z-index: 20; }
+}

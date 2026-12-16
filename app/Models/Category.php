@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 class Category extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'name',

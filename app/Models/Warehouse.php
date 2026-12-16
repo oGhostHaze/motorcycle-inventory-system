@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 class Warehouse extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'name',

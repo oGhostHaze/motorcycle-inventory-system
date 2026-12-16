@@ -182,9 +182,7 @@ class ProductManagement extends Component
     public function render()
     {
         $products = Product::with(['category', 'inventory'])
-            ->when($this->search, fn($q) => $q->where('name', 'like', '%' . $this->search . '%')
-                ->orWhere('sku', 'like', '%' . $this->search . '%')
-                ->orWhere('barcode', 'like', '%' . $this->search . '%'))
+            ->searchTerms($this->search)
             ->when($this->categoryFilter, fn($q) => $q->where('category_id', $this->categoryFilter))
             ->when($this->statusFilter, fn($q) => $q->where('status', $this->statusFilter))
             ->when($this->stockFilter, function ($q) {

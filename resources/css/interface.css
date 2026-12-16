@@ -1,0 +1,167 @@
+/* Presentation only. Keep transactions, permissions and Livewire bindings in views. */
+@media screen {
+    .responsive-app {
+        --ui-space: 1.5rem;
+        --ui-radius: .75rem;
+        --ui-line: color-mix(in srgb, var(--color-base-content) 16%, transparent);
+        --ui-muted: color-mix(in srgb, var(--color-base-content) 76%, var(--color-base-100));
+        background-color: var(--color-base-200);
+        color: var(--color-base-content);
+        line-height: 1.5;
+        accent-color: var(--color-primary);
+        scrollbar-width: thin;
+        scrollbar-color: var(--ui-muted) var(--color-base-200);
+    }
+
+    html:has(.responsive-app) { scrollbar-width: thin; }
+    html:has(.responsive-app)::-webkit-scrollbar,
+    .responsive-app::-webkit-scrollbar { display: block; width: 10px; height: 10px; }
+    .responsive-app * { scrollbar-width: thin; scrollbar-color: var(--ui-muted) transparent; }
+    .responsive-app ::selection { background: var(--color-primary); color: var(--color-primary-content); }
+    .responsive-app :is(input, textarea) { caret-color: var(--color-primary); }
+    .responsive-app :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+    .responsive-app a { text-underline-offset: .2em; }
+    .responsive-app :is(h1, h2, h3) { line-height: 1.3; }
+    .responsive-app h1 { letter-spacing: -.025em; }
+    .responsive-app :is(.responsive-page-header, .responsive-mary-header) { margin-bottom: var(--ui-space); }
+    .responsive-app .responsive-page-header { gap: 1rem; }
+    .responsive-app .responsive-page-header h1,
+    .responsive-app .responsive-mary-header > .flex > :first-child > .font-extrabold {
+        font-size: clamp(1.5rem, 2vw, 1.875rem);
+        font-weight: 600;
+        letter-spacing: -.025em;
+    }
+    .responsive-app .responsive-page-header p { margin-top: .375rem; font-size: .9375rem; }
+    .responsive-app .responsive-mary-header hr { border-color: var(--ui-line); margin-top: 1.25rem; }
+    .responsive-app :is(.text-base-400, .text-base-500, .text-base-600, .text-gray-400, .text-gray-500, .text-gray-600) {
+        color: var(--ui-muted);
+    }
+    .responsive-app :is(.text-base-700, .text-base-800, .text-base-900) { color: var(--color-base-content); }
+    .responsive-app .responsive-mary-header .text-base-content\/50 { color: var(--ui-muted); }
+
+    /* Shared shell: retain the existing navigation structure and destinations. */
+    .responsive-app .app-navigation { background: var(--color-base-100); border-bottom: 1px solid var(--ui-line); }
+    .responsive-app .app-brand { align-items: center; }
+    .responsive-app .app-sidebar { border-right: 1px solid var(--ui-line); background: var(--color-base-100); }
+    .responsive-app .app-sidebar .menu { gap: .125rem; }
+    .responsive-app .app-sidebar .menu :is(a, summary) { min-height: 2.5rem; border-radius: .5rem; }
+    .responsive-app .app-sidebar .menu a { line-height: 1.4; }
+    .responsive-app .app-sidebar .menu ul { margin-block: .25rem; }
+    .responsive-app .app-sidebar .menu li > :is(a, summary):hover { background: var(--color-base-200); }
+    .responsive-app .app-content { min-width: 0; }
+    .responsive-app .app-content > * { min-width: 0; }
+
+    /* Reuse the existing theme's semantic colors rather than introduce a palette. */
+    .responsive-app .btn {
+        border-radius: .5rem;
+        font-weight: 600;
+        text-transform: none;
+        box-shadow: none;
+        transition: background-color 120ms ease-out, border-color 120ms ease-out;
+    }
+    .responsive-app .btn:not(.btn-xs):not(.btn-sm) { min-height: 2.75rem; }
+    .responsive-app .btn:disabled { cursor: not-allowed; }
+    .responsive-app :is(.input, .select, .textarea) {
+        border-radius: .5rem;
+        border-color: var(--ui-line);
+        background-color: var(--color-base-100);
+        color: var(--color-base-content);
+    }
+    .responsive-app :is(.input-error, .select-error, .textarea-error) { border-color: var(--color-error); }
+    .responsive-app :is(.input-success, .select-success, .textarea-success) { border-color: var(--color-success); }
+    .responsive-app :is(input, textarea)::placeholder { color: var(--ui-muted); opacity: 1; }
+    .responsive-app .fieldset-legend { font-size: .8125rem; font-weight: 600; padding-bottom: .5rem; }
+    .responsive-app .responsive-filters {
+        align-items: end;
+        padding: 1rem;
+        border: 1px solid var(--ui-line);
+        border-radius: var(--ui-radius);
+        background: var(--color-base-100);
+    }
+    .responsive-app .responsive-filters .fieldset { padding-block: 0; }
+    .responsive-app .badge { font-weight: 500; line-height: 1.4; }
+    .responsive-app .dropdown-content { border: 1px solid var(--ui-line); }
+
+    /* One table treatment for operational lists and reports. */
+    .responsive-app .app-content .overflow-x-auto:has(> table),
+    .responsive-app .pos-page .overflow-x-auto:has(> table) {
+        background: var(--color-base-100);
+        border: 1px solid var(--ui-line);
+        border-radius: var(--ui-radius);
+    }
+    .responsive-app .table { font-size: .875rem; font-variant-numeric: tabular-nums; }
+    .responsive-app .table thead { color: var(--ui-muted); background: var(--color-base-200); }
+    .responsive-app .table th {
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .015em;
+        padding: .875rem 1rem;
+        white-space: nowrap;
+    }
+    .responsive-app .table td { padding: .875rem 1rem; vertical-align: middle; border-color: var(--ui-line); }
+    .responsive-app .table tbody tr { border-color: var(--ui-line); }
+    .responsive-app .table tbody tr:hover { background: color-mix(in srgb, var(--color-base-content) 3%, var(--color-base-100)); }
+    .responsive-app .table td[colspan] { padding-block: 2rem; color: var(--ui-muted); text-align: center; }
+    .responsive-app .table td .font-semibold { overflow-wrap: anywhere; }
+    .responsive-app .table :is(.text-right, .ui-number) { font-variant-numeric: tabular-nums; }
+    .responsive-app .ui-number { text-align: right; white-space: nowrap; }
+    .responsive-app .ui-product-name { min-width: 12rem; max-width: 28rem; white-space: normal; overflow-wrap: anywhere; }
+    .responsive-app .ui-table-actions { white-space: nowrap; width: 1%; }
+
+    .responsive-app :is(.card, .stat, .modal-box) { border-radius: var(--ui-radius); }
+    .responsive-app .stat { background-image: none; background-color: var(--color-base-100); box-shadow: none; border: 1px solid var(--ui-line); }
+    .responsive-app .stat-title { font-size: .8125rem; font-weight: 500; color: var(--ui-muted); }
+    .responsive-app .stat-value { font-variant-numeric: tabular-nums; font-size: clamp(1.5rem, 2.4vw, 2.25rem); letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .responsive-app .stat-desc { color: var(--ui-muted); }
+    .responsive-app .modal-box { background: var(--color-base-100); padding: 1.5rem; }
+    .responsive-app .modal-action { gap: .75rem; padding-top: 1rem; border-top: 1px solid var(--ui-line); }
+    .responsive-app .modal-box :is(.input, .select, .textarea) { scroll-margin-block: 1rem; }
+
+    /* POS: keep every control and calculation, clarify the financial hierarchy. */
+    .responsive-app .pos-page { font-variant-numeric: tabular-nums; }
+    .responsive-app .pos-topbar { background: var(--color-base-100); border-color: var(--ui-line); box-shadow: none; }
+    .responsive-app .pos-cart-item { border-color: var(--ui-line); background: var(--color-base-100); }
+    .responsive-app .pos-cart-item > :first-child { min-width: 0; }
+    .responsive-app .pos-cart-item :is(input[type="number"], input[type="text"]) { font-variant-numeric: tabular-nums; }
+    .responsive-app .pos-order-total {
+        align-items: baseline;
+        gap: 1rem;
+        padding-top: 1rem;
+        border-color: var(--ui-line);
+        font-size: 1.5rem;
+    }
+    .responsive-app .pos-order-total > :last-child { overflow-wrap: anywhere; text-align: right; }
+    .responsive-app .pos-cart-actions { border-color: var(--ui-line); }
+
+    @media (min-width: 1024px) {
+        .responsive-app .app-content { padding: 2rem; }
+        .responsive-app .table td:first-child { max-width: 28rem; }
+    }
+    @media (max-width: 767px) {
+        .responsive-app { --ui-space: 1.25rem; }
+        .responsive-app .responsive-filters { padding: .875rem; gap: .875rem; }
+        .responsive-app .responsive-records > thead { background: transparent; }
+        .responsive-app .responsive-records > tbody > tr:not(.hidden):not([hidden]) { border-color: var(--ui-line); background: var(--color-base-100); }
+        .responsive-app .responsive-table-container:has(> .responsive-records) { border: 0; background: transparent; border-radius: 0; }
+        .responsive-app .responsive-records > tbody > tr > td { padding: .625rem .5rem; }
+        .responsive-app .responsive-records td[data-label]::before { color: var(--ui-muted); font-size: .8125rem; }
+        .responsive-app .responsive-records .ui-number { white-space: normal; text-align: left; }
+        .responsive-app .responsive-records .ui-product-name { min-width: 0; }
+        .responsive-app .responsive-records .ui-table-actions { width: 100%; }
+        .responsive-app .pos-topbar > div > .flex { height: auto; min-height: 4rem; gap: .75rem; padding-block: .75rem; flex-wrap: wrap; }
+        .responsive-app .pos-topbar .space-x-4 { gap: .75rem; margin: 0; flex-wrap: wrap; }
+        .responsive-app .pos-topbar .space-x-4 > * { margin-left: 0; }
+        .responsive-app .modal-box { padding: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .responsive-app *, .responsive-app *::before, .responsive-app *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}

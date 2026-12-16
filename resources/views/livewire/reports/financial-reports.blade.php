@@ -1,6 +1,6 @@
 <div>
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-6 responsive-page-header">
         <div>
             <h1 class="text-2xl font-bold">Financial Reports</h1>
             <p>Track profitability, costs, and financial performance</p>
@@ -15,7 +15,7 @@
 
     {{-- Filters Section --}}
     <x-mary-card title="Filters" class="mb-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-responsive-filters id="financial-reports-filters" :active="(int) ($reportType != 'profit_loss') + (int) ($period != 'this_month') + (int) ($warehouse != '') + (int) ($category != '')" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {{-- Report Type --}}
             <x-mary-select label="Report Type" wire:model.live="reportType" :options="$filterOptions['reportTypes']" />
 
@@ -34,7 +34,7 @@
 
             {{-- Category Filter --}}
             <x-mary-select label="Category" wire:model.live="category" :options="$filterOptions['categories']" placeholder="All Categories" />
-        </div>
+        </x-responsive-filters>
     </x-mary-card>
 
     {{-- Financial Summary Cards --}}
@@ -57,7 +57,7 @@
 
     {{-- Comparison Cards (if enabled) --}}
     @if ($compareWithPrevious && $comparisonData)
-        <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
             @php
                 $revenueGrowth =
                     $comparisonData['previous_revenue'] > 0

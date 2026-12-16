@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Purchase Orders" subtitle="Manage supplier purchase orders and receiving" separator>
+    <x-mary-header class="responsive-mary-header" title="Purchase Orders" subtitle="Manage supplier purchase orders and receiving" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search purchase orders..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -13,7 +13,7 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-5">
+    <x-responsive-filters id="purchase-order-management-filters" :active="(int) ($supplierFilter != '') + (int) ($warehouseFilter != '') + (int) ($statusFilter != '') + (int) ($dateFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-5 responsive-tablet-grid">
         <x-mary-select placeholder="All Suppliers" :options="$filterOptions['suppliers']" wire:model.live="supplierFilter"
             option-value="value" option-label="label" />
         <x-mary-select placeholder="All Warehouses" :options="$filterOptions['warehouses']" wire:model.live="warehouseFilter"
@@ -25,12 +25,12 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Purchase Orders Table --}}
     <x-mary-card>
         <div class="min-h-screen overflow-x-auto">
-            <table class="table h-full table-zebra">
+            <table data-mobile-cards class="table h-full table-zebra">
                 <thead>
                     <tr>
                         <th>PO Number</th>
@@ -259,7 +259,7 @@
         @if ($selectedPO)
             <div class="space-y-4">
                 <div class="p-4 rounded-lg bg-info/10">
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-2 gap-4 responsive-phone-grid">
                         <div>
                             <div class="text-sm text-gray-600">Supplier:</div>
                             <div class="font-medium">{{ $selectedPO->supplier->name }}</div>

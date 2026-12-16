@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Stock Movements" subtitle="Track all inventory movements and transactions" separator>
+    <x-mary-header class="responsive-mary-header" title="Stock Movements" subtitle="Track all inventory movements and transactions" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search products..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -11,7 +11,7 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-6">
+    <x-responsive-filters id="stock-movements-filters" :active="(int) ($productFilter != '') + (int) ($warehouseFilter != '') + (int) ($userFilter != '') + (int) ($typeFilter != '') + (int) ($dateFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-6 responsive-tablet-grid">
         <x-mary-select placeholder="All Products" :options="$filterOptions['products']" wire:model.live="productFilter" option-value="value"
             option-label="label" />
         <x-mary-select placeholder="All Warehouses" :options="$filterOptions['warehouses']" wire:model.live="warehouseFilter"
@@ -25,12 +25,12 @@
         <x-mary-button icon="o-x-mark" wire:click="clearFilters" class="btn-ghost">
             Clear Filters
         </x-mary-button>
-    </div>
+    </x-responsive-filters>
 
     {{-- Movements Table --}}
     <x-mary-card>
         <div class="overflow-x-auto">
-            <table class="table table-zebra">
+            <table data-mobile-cards class="table table-zebra">
                 <thead>
                     <tr>
                         <th>Date/Time</th>

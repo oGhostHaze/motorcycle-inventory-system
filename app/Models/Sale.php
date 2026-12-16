@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Sale extends Model
 {
     use HasFactory;
+    use \App\Models\Concerns\AuditsChanges;
 
     protected $fillable = [
         'invoice_number',
@@ -20,6 +21,7 @@ class Sale extends Model
         'subtotal',
         'discount_amount',
         'tax_amount',
+        'tax_rate',
         'total_amount',
         'paid_amount',
         'change_amount',
@@ -33,6 +35,7 @@ class Sale extends Model
         'subtotal' => 'decimal:2',
         'discount_amount' => 'decimal:2',
         'tax_amount' => 'decimal:2',
+        'tax_rate' => 'decimal:4',
         'total_amount' => 'decimal:2',
         'paid_amount' => 'decimal:2',
         'change_amount' => 'decimal:2',

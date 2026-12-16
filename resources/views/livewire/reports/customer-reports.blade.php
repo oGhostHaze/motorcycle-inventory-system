@@ -1,6 +1,6 @@
 <div>
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-6 responsive-page-header">
         <div>
             <h1 class="text-2xl font-bold ">Customer Reports</h1>
             <p>Analyze customer behavior, loyalty, and lifetime value</p>
@@ -15,7 +15,7 @@
 
     {{-- Filters Section --}}
     <x-mary-card title="Report Filters" class="mb-6">
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <x-responsive-filters id="customer-reports-filters" :active="(int) ($reportType != 'customer_analysis') + (int) ($period != 'this_month') + (int) ($warehouse != '') + (int) ($customerGroup != '') + (int) ($customerStatus != 'active')" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {{-- Report Type --}}
             <x-mary-select label="Report Type" wire:model.live="reportType" :options="$filterOptions['reportTypes']" />
 
@@ -37,7 +37,7 @@
 
             {{-- Customer Status Filter --}}
             <x-mary-select label="Customer Status" wire:model.live="customerStatus" :options="$filterOptions['customerStatuses']" />
-        </div>
+        </x-responsive-filters>
     </x-mary-card>
 
     {{-- Summary Cards --}}
@@ -56,7 +56,7 @@
     </div>
 
     {{-- Additional Summary Cards --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <x-mary-stat title="New Customers" value="{{ number_format($summaryData['new_customers']) }}" icon="o-user-plus"
             color="text-success" />
 
@@ -333,7 +333,7 @@
 
                 @scope('cell_rfm_scores', $row)
                     <div class="text-center">
-                        <div class="grid grid-cols-3 gap-1 text-xs">
+                        <div class="grid grid-cols-3 gap-1 text-xs responsive-phone-grid">
                             <div class="px-1 text-red-800 bg-red-100 rounded">R:{{ $row->recency_score }}</div>
                             <div class="px-1 text-blue-800 bg-blue-100 rounded">F:{{ $row->frequency_score }}</div>
                             <div class="px-1 text-green-800 bg-green-100 rounded">M:{{ $row->monetary_score }}</div>

@@ -141,7 +141,7 @@
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Inventory Analysis</h4>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 responsive-tablet-grid">
                 <div class="p-4 text-center border rounded border-base-300">
                     <x-mary-icon name="o-chart-bar" class="w-8 h-8 mx-auto mb-2 text-primary" />
                     <h5 class="font-semibold">Stock Levels</h5>
@@ -259,7 +259,7 @@
         <div class="p-6 card-body">
             <h4 class="mb-4 text-lg card-title">Customer Analytics</h4>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-4 responsive-tablet-grid">
                 <div class="p-3 text-center rounded bg-primary/10">
                     <div class="text-2xl stat-value text-primary">Top</div>
                     <div class="stat-title">Customers by Revenue</div>
@@ -285,7 +285,7 @@
         All reports can be generated with custom filters and exported in multiple formats.
     </p>
 
-    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <div class="shadow-sm card bg-base-100">
             <div class="p-4 card-body">
                 <h4 class="text-lg card-title">
@@ -462,7 +462,7 @@
         Set up automated alerts to stay informed about critical business events.
     </p>
 
-    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <div class="card bg-warning text-warning-content">
             <div class="p-4 text-center card-body">
                 <x-mary-icon name="o-exclamation-triangle" class="w-8 h-8 mx-auto mb-2" />

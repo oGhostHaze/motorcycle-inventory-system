@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="User Management" subtitle="Manage system users and their permissions" separator>
+    <x-mary-header class="responsive-mary-header" title="User Management" subtitle="Manage system users and their permissions" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search users..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -13,7 +13,7 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4">
+    <x-responsive-filters id="user-management-filters" :active="(int) ($roleFilter != '') + (int) ($statusFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-4 responsive-tablet-grid">
         <x-mary-select placeholder="Filter by role" :options="$roleOptions" wire:model.live="roleFilter" option-value="value"
             option-label="label" />
         <x-mary-select placeholder="Filter by status" :options="$statusOptions" wire:model.live="statusFilter"
@@ -23,12 +23,12 @@
                 Clear Filters
             </x-mary-button>
         </div>
-    </div>
+    </x-responsive-filters>
 
     {{-- Users Table --}}
     <x-mary-card>
         <div class="overflow-x-auto">
-            <table class="table table-zebra">
+            <table data-mobile-cards class="table table-zebra">
                 <thead>
                     <tr>
                         <th>User</th>

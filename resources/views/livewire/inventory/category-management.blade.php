@@ -1,6 +1,6 @@
 <div>
     {{-- Page Header --}}
-    <x-mary-header title="Category Management" subtitle="Manage product categories and subcategories" separator>
+    <x-mary-header class="responsive-mary-header" title="Category Management" subtitle="Manage product categories and subcategories" separator>
         <x-slot:middle class="!justify-end">
             <x-mary-input placeholder="Search categories..." wire:model.live.debounce="search" clearable
                 icon="o-magnifying-glass" />
@@ -13,7 +13,7 @@
     </x-mary-header>
 
     {{-- Filters --}}
-    <div class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3">
+    <x-responsive-filters id="category-management-filters" :active="(int) ($statusFilter != '')" class="grid grid-cols-1 gap-4 mb-6 md:grid-cols-3 responsive-tablet-grid">
         <x-mary-select placeholder="Filter by status" :options="$statusOptions" wire:model.live="statusFilter"
             option-value="value" option-label="label" />
         <div class="md:col-span-2 md:flex md:justify-end">
@@ -21,7 +21,7 @@
                 Clear Filters
             </x-mary-button>
         </div>
-    </div>
+    </x-responsive-filters>
 
     {{-- Categories Grid --}}
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +71,7 @@
                 @endif
 
                 {{-- Stats --}}
-                <div class="grid grid-cols-2 gap-4 mb-4">
+                <div class="grid grid-cols-2 gap-4 mb-4 responsive-phone-grid">
                     <div class="p-3 text-center rounded-lg bg-info/10">
                         <div class="text-2xl font-bold text-info">{{ $category->products_count }}</div>
                         <div class="text-sm text-gray-600">Products</div>
@@ -139,7 +139,7 @@
             <x-mary-textarea label="Description" wire:model="description" placeholder="Category description (optional)"
                 rows="3" />
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-3 responsive-phone-grid">
                 <x-mary-input label="Icon Class" wire:model="icon" placeholder="e.g., o-cog-6-tooth" />
                 <x-mary-input label="Sort Order" wire:model="sort_order" type="number" placeholder="0" />
             </div>
@@ -166,7 +166,7 @@
             <x-mary-textarea label="Description" wire:model="subcategory_description"
                 placeholder="Subcategory description (optional)" rows="3" />
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-3 responsive-phone-grid">
                 <x-mary-input label="Sort Order" wire:model="subcategory_sort_order" type="number"
                     placeholder="0" />
                 <div class="flex items-center">
