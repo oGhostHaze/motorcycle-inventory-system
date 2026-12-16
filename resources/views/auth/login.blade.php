@@ -1,194 +1,139 @@
 <x-guest-layout>
-    {{-- Modern Login Container with Gradient Background --}}
-    <div
-        class="flex items-center justify-center min-h-screen px-4 bg-gradient-to-br from-blue-50 via-white to-indigo-50 sm:px-6 lg:px-8">
-        <div class="w-full max-w-md space-y-8">
-            {{-- Logo and Header Section --}}
-            <div class="text-center">
-                <div
-                    class="flex items-center justify-center w-16 h-16 mx-auto shadow-lg bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl">
-                    <x-authentication-card-logo class="w-8 h-8 text-white" />
-                </div>
-                <h2 class="mt-6 text-3xl font-bold text-gray-900">
-                    Welcome Back
-                </h2>
-                <p class="mt-2 text-sm text-gray-600">
-                    Sign in to your inventory management account
-                </p>
-            </div>
+    <main class="login-page">
+        <div class="login-content">
+            <header class="text-center">
+                <x-authentication-card-logo />
+            </header>
 
-            {{-- Main Login Card --}}
-            <div class="p-8 border shadow-xl bg-white/80 backdrop-blur-sm rounded-2xl border-white/20">
-                {{-- Validation Errors --}}
-                <x-validation-errors class="mb-6" />
+            <section class="login-panel" aria-labelledby="login-title">
+                <h1 id="login-title">Welcome back</h1>
+                <p>Sign in to manage your inventory.</p>
 
-                {{-- Status Message --}}
+                <x-validation-errors role="alert" class="mt-5" />
                 @session('status')
-                    <div class="p-4 mb-6 border-l-4 border-green-400 rounded-r-lg bg-green-50">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <svg class="w-5 h-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd"
-                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <div class="ml-3">
-                                <p class="text-sm font-medium text-green-800">{{ $value }}</p>
-                            </div>
-                        </div>
-                    </div>
+                    <p role="status" class="mt-5 text-green-800">{{ $value }}</p>
                 @endsession
 
-                {{-- Login Form --}}
-                <form method="POST" action="{{ route('login') }}" class="space-y-6">
+                <form method="POST" action="{{ route('login') }}">
                     @csrf
-
-                    {{-- Email Field --}}
-                    <div>
-                        <label for="email" class="block mb-2 text-sm font-medium text-gray-700">
-                            Email Address
-                        </label>
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-                                </svg>
-                            </div>
-                            <input id="email" name="email" type="email" autocomplete="username" required
-                                autofocus value="{{ old('email') }}"
-                                class="block w-full py-3 pl-10 pr-3 placeholder-gray-400 transition-all duration-200 border border-gray-300 shadow-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                                placeholder="Enter your email address">
-                        </div>
+                    <label for="email">Email address</label>
+                    <div class="login-field">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="3"/>
+                            <path d="m4 7 8 6 8-6"/>
+                        </svg>
+                        <input id="email" name="email" type="email" autocomplete="username"
+                            required value="{{ old('email') }}" placeholder="you@example.com">
                     </div>
 
-                    {{-- Password Field --}}
-                    <div>
-                        <label for="password" class="block mb-2 text-sm font-medium text-gray-700">
-                            Password
-                        </label>
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                </svg>
-                            </div>
-                            <input id="password" name="password" type="password" autocomplete="current-password"
-                                required
-                                class="block w-full py-3 pl-10 pr-3 placeholder-gray-400 transition-all duration-200 border border-gray-300 shadow-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                                placeholder="Enter your password">
-                        </div>
+                    <label for="password">Password</label>
+                    <div class="login-field" x-data="{ visible: false }">
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <rect x="4" y="10" width="16" height="11" rx="3"/>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+                        </svg>
+                        <input id="password" name="password" type="password" x-bind:type="visible ? 'text' : 'password'"
+                            autocomplete="current-password" required placeholder="Enter your password">
+                        <button type="button" x-cloak x-on:click="visible = !visible"
+                            x-bind:aria-label="visible ? 'Hide password' : 'Show password'">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M2 12Q12-4 22 12Q12 28 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <path x-show="visible" d="M3 3l18 18"/>
+                            </svg>
+                        </button>
                     </div>
 
-                    {{-- Remember Me & Forgot Password --}}
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center">
-                            <input id="remember_me" name="remember" type="checkbox"
-                                class="w-4 h-4 text-blue-600 transition-colors duration-200 border-gray-300 rounded focus:ring-blue-500">
-                            <label for="remember_me" class="block ml-2 text-sm text-gray-700">
-                                Remember me
-                            </label>
-                        </div>
-
+                    <div class="login-options">
+                        <label for="remember_me">
+                            <input id="remember_me" name="remember" type="checkbox" @checked(old('remember'))>
+                            Remember me
+                        </label>
                         @if (Route::has('password.request'))
-                            <div class="text-sm">
-                                <a href="{{ route('password.request') }}"
-                                    class="font-medium text-blue-600 transition-colors duration-200 hover:text-blue-500">
-                                    Forgot password?
-                                </a>
-                            </div>
+                            <a href="{{ route('password.request') }}">Forgot password?</a>
                         @endif
                     </div>
 
-                    {{-- Login Button --}}
-                    <div>
-                        <button type="submit"
-                            class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-xl text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-xl">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
-                                <svg class="w-5 h-5 text-blue-300 transition-colors duration-200 group-hover:text-blue-200"
-                                    fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd"
-                                        d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                            </span>
-                            Sign In
-                        </button>
-                    </div>
+                    <button type="submit" class="login-submit">
+                        Sign in
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M4 12h16m-7-7 7 7-7 7"/>
+                        </svg>
+                    </button>
                 </form>
+            </section>
 
-                {{-- Additional Info --}}
-                <div class="mt-6 text-center">
-                    <p class="text-xs text-gray-500">
-                        Secure inventory management system
-                    </p>
-                </div>
-            </div>
-
-            {{-- Footer --}}
-            <div class="text-center">
-                <p class="text-sm text-gray-500">
-                    © {{ date('Y') }} {{ config('app.name') }}. All rights reserved.
-                </p>
-            </div>
+            <footer>&copy; {{ date('Y') }} {{ config('app.name') }}</footer>
         </div>
-    </div>
+    </main>
 
-    {{-- Custom Styles for Enhanced Aesthetics --}}
     <style>
-        /* Custom animations and improvements */
-        .bg-gradient-to-br {
-            background-image: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #eef2ff 100%);
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 2rem 1rem;
+            background: url("{{ asset('sprocket.svg') }}") left -21vw top -16vw / 53vw auto no-repeat,
+                        url("{{ asset('sprocket.svg') }}") right -22vw bottom -19vw / 58vw auto no-repeat,
+                        #f3f6fb;
+            color: #11203b;
+            font-family: Figtree, "Segoe UI", sans-serif;
         }
-
-        /* Floating animation for the logo */
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-6px);
-            }
+        .login-content { width: min(100%, 28rem); margin: auto; min-width: 0; }
+        .login-panel {
+            margin: 1.75rem 0 1.25rem;
+            padding: clamp(1.25rem, 5vw, 2.5rem);
+            background: white;
+            border: 1px solid #dfe6f0;
+            border-radius: 1.25rem;
+            box-shadow: 0 16px 48px -20px #193a7030, 0 2px 5px #193a7006;
         }
-
-        .bg-gradient-to-r {
-            animation: float 6s ease-in-out infinite;
+        .login-panel h1 { font-size: 2rem; line-height: 1.2; font-weight: 600; letter-spacing: -.04em; }
+        .login-panel h1 + p { margin-top: .4rem; color: #57657c; }
+        .login-panel form { margin-top: 1.75rem; font-size: .9rem; font-weight: 600; }
+        .login-field { position: relative; margin-top: .45rem; color: #64748b; }
+        .login-field + label { display: block; margin-top: 1.25rem; }
+        .login-panel svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .login-field > svg { position: absolute; top: calc(50% - 10px); left: 14px; pointer-events: none; }
+        .login-field input {
+            width: 100%;
+            padding: .8rem 12px .8rem 44px;
+            border: 1px solid #bdc9da;
+            border-radius: 10px;
+            color: #11203b;
+            font-size: 1rem;
+            font-weight: 400;
         }
-
-        /* Form field focus effects */
-        .focus\:ring-2:focus {
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        .login-field input::placeholder { color: #707d91; }
+        .login-field #password { padding-right: 48px; }
+        .login-field input:focus { outline: none; border-color: #174ad6; box-shadow: 0 0 0 3px #174ad620; }
+        .login-field button { position: absolute; right: 2px; top: 0; height: 100%; width: 46px; display: grid; place-items: center; }
+        .login-field [x-cloak] { display: none; }
+        .login-options { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; margin: .5rem 0 1rem; }
+        .login-options > * { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+        .login-options label { gap: .5rem; font-weight: 500; }
+        .login-options input { width: 18px; height: 18px; border-radius: 4px; color: #174ad6; }
+        .login-options a, .login-field button:hover { color: #174ad6; }
+        .login-options a:hover { text-decoration: underline; }
+        .login-submit {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            width: 100%;
+            min-height: 52px;
+            color: white;
+            background: #174ad6;
+            border-radius: 10px;
+            font-size: 1rem;
         }
-
-        /* Button hover effects */
-        .group:hover .group-hover\:text-blue-200 {
-            color: #bfdbfe;
-        }
-
-        /* Backdrop blur fallback */
-        @supports not (backdrop-filter: blur(12px)) {
-            .backdrop-blur-sm {
-                background-color: rgba(255, 255, 255, 0.95);
-            }
-        }
-
-        /* Enhanced card shadow */
-        .shadow-xl {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-
-        /* Smooth transitions for all interactive elements */
-        input,
-        button,
-        a {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        .login-submit:hover { background: #123bb0; }
+        .login-page .login-submit:focus-visible { outline: 3px solid #11203b; outline-offset: 3px; }
+        .login-page footer { text-align: center; font-size: .825rem; color: #57657c; }
+        @media (max-width: 480px), (max-height: 650px) {
+            .login-page { padding: 1.25rem .75rem; }
+            .login-panel { margin: 1rem 0; padding: 1.25rem; }
+            .login-options { font-size: .85rem; }
         }
     </style>
 </x-guest-layout>
