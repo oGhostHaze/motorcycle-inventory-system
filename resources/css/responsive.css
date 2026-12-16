@@ -13,14 +13,6 @@
         padding: 1rem;
     }
 
-    .app-brand {
-        align-items: center;
-        gap: .5rem;
-        min-width: 0;
-    }
-
-    .app-brand > svg { flex-shrink: 0; }
-    .app-brand > span { margin-right: 0; overflow-wrap: anywhere; font-size: 1rem; }
     .app-navigation > div { gap: .5rem; padding-inline: .75rem; }
     .app-navigation > div > :first-child { flex: 1; min-width: 0; }
     .app-navigation > div > :last-child { width: auto; flex-shrink: 0; }

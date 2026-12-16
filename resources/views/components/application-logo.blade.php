@@ -1,5 +1,13 @@
-<div {{ $attributes->merge(['class' => 'flex items-center']) }}>
-    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2L3 7l9 5 9-5-9-5zM3 17l9 5 9-5M3 12l9 5 9-5" />
+@props(['name' => 'Farmview Motorparts'])
+<div {{ $attributes->class('business-logo') }}>
+    <svg width="58" height="48" viewBox="0 0 58 48" aria-hidden="true" fill="currentColor">
+        <path d="M2 4h55l-6 10H18L2 4Z"/>
+        <path d="M18 18h30l-6 10H25L15 44H2Z"/>
+        <path fill="#5496ff" d="M0 18h13l-4 7z"/>
     </svg>
+    @if (strcasecmp(trim($name), 'Farmview Motorparts') === 0)
+        <span class="farmview-name">FARMVIEW<span>MOTORPARTS</span></span>
+    @else
+        <span class="business-name">{{ $name }}</span>
+    @endif
 </div>

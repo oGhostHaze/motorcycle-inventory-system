@@ -24,13 +24,13 @@
 
     {{-- Top Navigation --}}
     <x-mary-nav sticky class="app-navigation">
-        {{-- Left side - Breadcrumbs or title --}}
-
         <x-slot:brand>
-            <div class="flex gap-4 app-brand">
-                <x-application-logo class="w-6 h-6" />
-                <span class="mr-3 text-lg font-semibold">{{ app(\App\Services\Settings::class)->get('business_name') }}</span>
-            </div>
+            @php
+                $businessName = app(\App\Services\Settings::class)->get('business_name') ?: config('app.name');
+            @endphp
+            <a href="{{ route('dashboard') }}" class="app-brand" aria-label="{{ $businessName }} dashboard">
+                <x-application-logo :name="$businessName" />
+            </a>
         </x-slot:brand>
 
         {{-- Right side - Theme switcher, notifications, search --}}
@@ -271,7 +271,7 @@
         </x-slot:sidebar>
 
         {{-- Content --}}
-        <x-slot:content class="p-6 app-content">
+        <x-slot:content class="p-6 app-content" style="--sprocket: url('{{ asset('sprocket.svg') }}')">
             {{ $slot }}
         </x-slot:content>
     </x-mary-main>

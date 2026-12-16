@@ -1,3 +1,22 @@
+.business-logo {
+    --brand-blue: #174ad6;
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    font-size: 24px;
+    color: #101e39;
+}
+.business-logo svg { flex: none; width: 2.42em; height: 2em; color: var(--brand-blue); }
+.farmview-name { font: italic 900 1em/1 Arial, sans-serif; letter-spacing: -.04em; }
+.farmview-name span {
+    display: block;
+    margin-top: .36em;
+    font-size: .46em;
+    letter-spacing: .36em;
+    color: var(--brand-blue);
+}
+.business-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+
 /* Presentation only. Keep transactions, permissions and Livewire bindings in views. */
 @media screen {
     .responsive-app {
@@ -44,14 +63,46 @@
 
     /* Shared shell: retain the existing navigation structure and destinations. */
     .responsive-app .app-navigation { background: var(--color-base-100); border-bottom: 1px solid var(--ui-line); }
-    .responsive-app .app-brand { align-items: center; }
+    .responsive-app { --nav-accent: light-dark(#174ad6, #93b9ff); }
+    .app-brand { display: flex; align-items: center; min-width: 0; min-height: 44px; }
+    .app-brand .business-logo {
+        --brand-blue: var(--nav-accent);
+        min-width: 0;
+        font-size: clamp(15px, 4vw, 19px);
+        color: var(--color-base-content);
+    }
+    @media (max-width: 359px) {
+        .app-brand .business-logo > span { display: none; }
+    }
     .responsive-app .app-sidebar { border-right: 1px solid var(--ui-line); background: var(--color-base-100); }
     .responsive-app .app-sidebar .menu { gap: .125rem; }
     .responsive-app .app-sidebar .menu :is(a, summary) { min-height: 2.5rem; border-radius: .5rem; }
     .responsive-app .app-sidebar .menu a { line-height: 1.4; }
     .responsive-app .app-sidebar .menu ul { margin-block: .25rem; }
     .responsive-app .app-sidebar .menu li > :is(a, summary):hover { background: var(--color-base-200); }
-    .responsive-app .app-content { min-width: 0; }
+    .responsive-app .app-sidebar .menu a.mary-active-menu,
+    .responsive-app .mobile-navigation-item:is(.text-primary, [aria-expanded="true"]) {
+        background: color-mix(in srgb, var(--nav-accent) 10%, var(--color-base-100));
+        color: var(--nav-accent);
+        font-weight: 600;
+        box-shadow: inset 3px 0 var(--nav-accent);
+    }
+    .responsive-app .mobile-bottom-navigation .mobile-navigation-item:is(.text-primary, [aria-expanded="true"]) {
+        box-shadow: inset 0 3px var(--nav-accent);
+    }
+    .responsive-app .app-content {
+        min-width: 0;
+        --gear-size: clamp(17rem, 40vw, 36rem);
+        --gear-offset: calc(var(--gear-size) * -.42);
+        --gear-tint: light-dark(
+            color-mix(in srgb, var(--color-base-200) 40%, transparent),
+            color-mix(in srgb, var(--color-base-200) 92%, transparent)
+        );
+        background:
+            linear-gradient(var(--gear-tint), var(--gear-tint)),
+            var(--sprocket) right var(--gear-offset) top var(--gear-offset) / var(--gear-size) auto no-repeat,
+            var(--sprocket) left var(--gear-offset) bottom var(--gear-offset) / var(--gear-size) auto no-repeat;
+    }
     .responsive-app .app-content > * { min-width: 0; }
 
     /* Reuse the existing theme's semantic colors rather than introduce a palette. */
